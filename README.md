@@ -1,10 +1,148 @@
 # Angular
 
+## Índice de contenidos
+
+- [1. Introducción a Angular](#1-introducción-a-angular)
+- [2. Creación de un proyecto Angular](#2-creación-de-un-proyecto-angular)
+  - [RETO 2.1: Creación del proyecto Planify](#reto-21-creación-del-proyecto-planify)
+- [3. Estructura de un proyecto Angular](#3-estructura-de-un-proyecto-angular)
+- [4. Instalación de Bootstrap en Angular](#4-instalación-de-bootstrap-en-angular)
+  - [RETO 4.1: Instalación de Bootstrap](#reto-41-instalación-de-bootstrap)
+- [5. Componentes](#5-componentes)
+  - [5.1. Creación e importación de componentes](#51-creación-e-importación-de-componentes)
+  - [RETO 5.1: Creación de los componentes de Planify](#reto-51-creación-de-los-componentes-de-planify)
+  - [RETO 5.2: Configurando el Navbar y Footer de Planify](#reto-52-configurando-el-navbar-y-footer-de-planify)
+  - [5.2. Ciclo de vida de un componente](#52-ciclo-de-vida-de-un-componente)
+  - [RETO 5.3: Ciclo de vida del HomeComponent de Planify](#reto-53-ciclo-de-vida-del-homecomponent-de-planify)
+- [6. Sintaxis de la plantilla (Template Syntax)](#6-sintaxis-de-la-plantillatemplate-syntax)
+  - [6.1. Interpolación](#61-interpolación)
+  - [6.2. Tipos de enlace de datos](#62-tipos-de-enlace-de-datos)
+  - [6.3. Directivas](#63-directivas)
+  - [RETO 6.1: Funcionalidad componente TaskList](#reto-61-funcionalidad-componente-tasklist)
+  - [RETO 6.2: Información si no existen tareas](#reto-62-información-si-no-existen-tareas)
+- [7. Pipes](#7-pipes)
+  - [7.1. Pipes integrados en Angular](#71-pipes-integrados-en-angular)
+  - [7.2. Pipe async](#72-pipes-con-el-pipe-async)
+  - [7.3. Pipes personalizados](#73-pipes-personalizados)
+  - [RETO 7.1: Pipes en la tabla de tareas de Planify](#reto-71-pipes-en-la-tabla-de-tareas-de-planify)
+- [8. Event Binding](#8-event-binding)
+  - [RETO 8.1: Buscador de tareas en Planify](#reto-81-buscador-de-tareas-en-planify)
+  - [RETO 8.2: Funcionalidad iconos tasklist](#reto-82-funcionalidad-iconos-tasklist)
+- [9. Two-Way Data Binding](#9-two-way-data-binding)
+  - [RETO 9.1: Contador de caracteres en la descripción de una tarea](#reto-91-contador-de-caracteres-en-la-descripción-de-una-tarea)
+- [10. Property Binding](#10-property-binding)
+  - [RETO 10.1: Estilo visual dinámico de tareas en Planify](#reto-101-estilo-visual-dinámico-de-tareas-en-planify)
+- [11. Comunicación entre componentes](#11-comunicación-entre-componentes)
+  - [11.1. Padre a hijo (@Input)](#111-comunicación-entre-componentes-padre-a-hijo)
+  - [11.2. Hijo a padre (@Output)](#112-comunicación-entre-componentes-hijo-a-padre)
+  - [11.3. Sintaxis moderna: input() y output()](#113-sintaxis-moderna-input-y-output-angular-171)
+  - [11.4. Two-way binding con model()](#114-two-way-binding-con-model-angular-171)
+  - [RETO 11.1: Comunicación entre componentes en Planify](#reto-111-comunicación-entre-componentes-en-planify)
+  - [RETO 11.2: Modal de confirmación al borrar una tarea](#reto-112-modal-de-confirmación-al-borrar-una-tarea)
+- [12. Routing](#12-routing)
+  - [12.1. Rutas simples](#121-configuración-de-rutas-simples)
+  - [RETO 12.1: Configuración rutas simples de Planify](#reto-121-configuración-rutas-simples-de-planify)
+  - [12.2. Rutas con parámetros](#122-configuración-de-rutas-con-parámetros)
+  - [RETO 12.2: Configuración rutas con parámetros de Planify](#reto-122-configuración-rutas-con-parámetros-de-planify)
+  - [12.3. Rutas anidadas](#123-rutas-anidadas)
+  - [RETO 12.3: Configuración rutas anidadas en Planify](#reto-123-configuración-rutas-anidadas-en-planify)
+  - [12.4. Redirección desde el controlador](#124-redirección-desde-el-controlador)
+  - [RETO 12.4: Redirección desde el controlador en Planify](#reto-124-redirección-desde-el-controlador-en-planify)
+- [13. Servicios](#13-servicios)
+  - [13.1. Creación de un servicio](#131-creación-de-un-servicio)
+  - [13.2. @Injectable e inyección de dependencias](#132-el-decorador-injectable-e-inyección-de-dependencias)
+  - [13.3. Usar un servicio desde un componente](#133-usar-un-servicio-desde-un-componente)
+  - [13.4. La función inject()](#134-la-función-inject-patrón-moderno-de-inyección-de-dependencias)
+  - [RETO 13.1: Implementación del servicio TaskService](#reto-131-implementación-del-servicio-taskservice)
+- [14. Signals](#14-signals)
+  - [14.1. ¿Qué es un Signal?](#141-qué-es-un-signal)
+  - [14.2. Crear y modificar Signals](#142-crear-y-modificar-signals)
+  - [14.3. computed(): valores calculados](#143-computed-valores-calculados)
+  - [14.4. effect(): reaccionar a cambios](#144-effect-reaccionar-a-cambios)
+  - [14.5. Signals en servicios](#145-signals-en-servicios)
+  - [14.6. Optimización: ChangeDetectionStrategy.OnPush](#146-optimización-changedetectionstrategyonpush)
+  - [14.7. Caso práctico: Servicio de notificaciones (Toast)](#147-caso-práctico-servicio-de-notificaciones-toast)
+  - [RETO 14.1: Contador de tareas con Signals](#reto-141-contador-de-tareas-con-signals)
+  - [RETO 14.2: Filtros y ordenación de tareas con Signals](#reto-142-filtros-y-ordenación-de-tareas-con-signals)
+  - [RETO 14.3: Dashboard de estadísticas de Planify](#reto-143-dashboard-de-estadísticas-de-planify)
+  - [RETO 14.4: Integrar notificaciones Toast en Planify](#reto-144-integrar-notificaciones-toast-en-planify)
+- [15. Formularios basados en plantillas](#15-formularios-basados-en-plantillas)
+  - [RETO 15.1: Formulario de inicio de sesión](#reto-151-formulario-de-inicio-de-sesión)
+- [16. Formularios reactivos](#16-formularios-reactivos)
+  - [16.1. Configuración de la clase del componente](#161-configuración-de-la-clase-del-componente)
+  - [16.2. Configuración de la plantilla](#162-configuración-de-la-plantilla-del-componente)
+  - [16.3. Validaciones personalizadas](#163-validaciones-personalizadas)
+  - [16.4. Visualización de validaciones con Bootstrap](#164-visualización-de-validaciones-con-bootstrap-en-la-plantilla)
+  - [16.5. Implementación del método onSubmit](#165-implementación-del-método-onsubmit)
+  - [16.6. Carga de datos en un formulario reactivo](#166-carga-de-datos-en-un-formulario-reactivo)
+  - [RETO 16.1: Creación y edición de tareas](#reto-161-creación-y-edición-de-tareas)
+- [17. Firebase](#17-firebase)
+  - [17.1. Integración de Firebase](#171-integración-de-firebase-en-un-proyecto-angular)
+  - [17.1.1. Configuración de archivos de entorno](#1711-configuración-de-los-archivos-de-entorno)
+  - [17.1.2. Servicio de autenticación (AuthService)](#1712-servicio-de-autenticación-authservice)
+  - [17.1.3. Servicio de usuarios (PersonService)](#1713-servicio-de-usuarios-personservice)
+  - [17.2. Uso de Firebase Realtime Database](#172-uso-de-firebase-realtime-database)
+  - [17.3. Estado de carga (Loading)](#173-estado-de-carga-loading)
+  - [17.4. Integración de Signals con Observables: toSignal()](#174-integración-de-signals-con-observables-de-firebase-tosignal)
+  - [17.5. Limpiar suscripciones con takeUntilDestroyed()](#175-limpiar-suscripciones-con-takeuntildestroyed)
+  - [RETO 17.1: Integración de Firebase en Planify](#reto-171-integración-de-firebase-en-planify)
+  - [RETO 17.2: CRUD de tareas con Firebase Realtime Database](#reto-172-crud-de-tareas-con-firebase-realtime-database)
+  - [RETO 17.3: Integración Firebase Authentication + Realtime Database](#reto-173-integración-firebase-authentication--realtime-database)
+- [18. Gestión de roles de un usuario](#18-gestión-de-roles-de-un-usuario)
+  - [18.1. Modificación de la clase Person](#181-modificación-de-la-clase-person)
+  - [18.2. Obtención del usuario autenticado](#182-obtención-del-usuario-autenticado)
+  - [18.3. Implementación de un guard personalizado](#183-implementación-de-un-guard-personalizado)
+  - [18.4. Uso del guard roleGuard en app.routes.ts](#184-uso-del-guard-roleguard-en-el-approutests)
+  - [18.5. Mostrar opciones del menú según el rol](#185-mostrar-opciones-del-menú-según-el-rol-del-usuario-autenticado)
+- [19. Depuración y herramientas de desarrollo](#19-depuración-y-herramientas-de-desarrollo)
+  - [19.1. Herramientas del navegador (DevTools)](#191-herramientas-del-navegador-devtools)
+  - [19.2. Angular DevTools](#192-angular-devtools)
+  - [19.3. Puntos de interrupción (Breakpoints)](#193-puntos-de-interrupción-breakpoints)
+  - [19.4. Errores frecuentes y soluciones](#194-errores-frecuentes-en-angular-y-cómo-resolverlos)
+  - [19.5. Estrategia de depuración paso a paso](#195-estrategia-de-depuración-paso-a-paso)
+
+---
+
+## Resumen de retos
+
+| Reto | Título | Dificultad | Conceptos clave |
+|------|--------|-----------|-----------------|
+| [2.1](#reto-21-creación-del-proyecto-planify) | Creación del proyecto Planify | Básica | Angular CLI, GitHub |
+| [4.1](#reto-41-instalación-de-bootstrap) | Instalación de Bootstrap | Básica | angular.json, npm |
+| [5.1](#reto-51-creación-de-los-componentes-de-planify) | Creación de los componentes de Planify | Básica | `ng generate component` |
+| [5.2](#reto-52-configurando-el-navbar-y-footer-de-planify) | Configurando el Navbar y Footer | Básica | Componentes, Bootstrap Navbar |
+| [5.3](#reto-53-ciclo-de-vida-del-homecomponent-de-planify) | Ciclo de vida del HomeComponent | Básica | `ngOnInit`, `ngOnDestroy` |
+| [6.1](#reto-61-funcionalidad-componente-tasklist) | Funcionalidad componente TaskList | Media | `@for`, `@if`, interfaz `Task` |
+| [6.2](#reto-62-información-si-no-existen-tareas) | Información si no existen tareas | Básica | `@if / @else`, `ng-template` |
+| [7.1](#reto-71-pipes-en-la-tabla-de-tareas-de-planify) | Pipes en la tabla de tareas | Media | `date`, `titlecase`, pipe personalizado |
+| [8.1](#reto-81-buscador-de-tareas-en-planify) | Buscador de tareas en Planify | Media | Event binding `(input)`, `filter` |
+| [8.2](#reto-82-funcionalidad-iconos-tasklist) | Funcionalidad iconos tasklist | Media | Event binding `(click)`, arrays |
+| [9.1](#reto-91-contador-de-caracteres-en-la-descripción-de-una-tarea) | Contador de caracteres en descripción | Básica | `[(ngModel)]`, interpolación |
+| [10.1](#reto-101-estilo-visual-dinámico-de-tareas-en-planify) | Estilo visual dinámico de tareas | Básica | `[class]`, `[style]`, `[disabled]` |
+| [11.1](#reto-111-comunicación-entre-componentes-en-planify) | Comunicación entre componentes | Alta | `@Input()`, `@Output()`, `EventEmitter` |
+| [11.2](#reto-112-modal-de-confirmación-al-borrar-una-tarea) | Modal de confirmación al borrar | Alta | `@Input()`, `@Output()`, Bootstrap Modal |
+| [12.1](#reto-121-configuración-rutas-simples-de-planify) | Configuración rutas simples | Media | `app.routes.ts`, `routerLink` |
+| [12.2](#reto-122-configuración-rutas-con-parámetros-de-planify) | Rutas con parámetros | Media | `ActivatedRoute`, `paramMap` |
+| [12.3](#reto-123-configuración-rutas-anidadas-en-planify) | Rutas anidadas en Planify | Media | `children`, `<router-outlet>` |
+| [12.4](#reto-124-redirección-desde-el-controlador-en-planify) | Redirección desde el controlador | Media | Servicio `Router`, `navigate()` |
+| [13.1](#reto-131-implementación-del-servicio-taskservice) | Implementación del servicio TaskService | Alta | `@Injectable`, singleton, DI |
+| [14.1](#reto-141-contador-de-tareas-con-signals) | Contador de tareas con Signals | Media | `signal()`, `computed()` |
+| [14.2](#reto-142-filtros-y-ordenación-de-tareas-con-signals) | Filtros y ordenación de tareas | Alta | `signal()`, `computed()`, `filter`, `sort` |
+| [14.3](#reto-143-dashboard-de-estadísticas-de-planify) | Dashboard de estadísticas | Alta | `computed()`, Bootstrap cards |
+| [14.4](#reto-144-integrar-notificaciones-toast-en-planify) | Integrar notificaciones Toast | Alta | `signal()`, `effect()`, servicio compartido |
+| [15.1](#reto-151-formulario-de-inicio-de-sesión) | Formulario de inicio de sesión | Media | `FormsModule`, `[(ngModel)]`, `ngSubmit` |
+| [16.1](#reto-161-creación-y-edición-de-tareas) | Creación y edición de tareas | Alta | `FormGroup`, `Validators`, `patchValue()` |
+| [17.1](#reto-171-integración-de-firebase-en-planify) | Integración de Firebase en Planify | Media | Firebase Console, `AngularFire` |
+| [17.2](#reto-172-crud-de-tareas-con-firebase-realtime-database) | CRUD con Firebase Realtime Database | Alta | `DatabaseService`, `Observable`, `toSignal()` |
+| [17.3](#reto-173-integración-firebase-authentication--realtime-database) | Firebase Authentication + Database | Alta | `AuthService`, `PersonService`, login real |
+
+---
+
 # 1. Introducción a Angular:
 
 Angular es un framework que permite desarrollar aplicaciones web donde el cliente asuma la mayor parte de la lógica y descargue al servidor, con la finalidad de que las aplicaciones ejecutadas a través de Internet sean más rápidas.
 
-Está mantenido por Google lo que favorece su desarrollo, mantenimiento y tiene una fuerte comunicada.
+Está mantenido por Google lo que favorece su desarrollo, mantenimiento y tiene una fuerte comunidad.
 
 Angular permite crear aplicaciones web de una sola página (**SPA, Single Page Application**), realizando la carga de datos de forma asíncrona.
 
@@ -47,8 +185,31 @@ ng serve
 
 Desde este momento todos los cambios que realicemos en nuestra aplicación se desplegarán de manera automática en el servidor.
 
-## RETO. Creación del proyecto Planify
-Crea la estructura base del proyecto Planify. Configura correctamente el entorno seleccionando el preprocesador CSS para el estilo de la aplicación y desactivando el SSR. Sube tu proyecto a GitHub para poder gestionar correctamente el control de cambios.
+---
+
+## RETO 2.1: Creación del proyecto Planify
+
+**Dificultad:** Básica
+
+### Objetivo
+Crear la estructura base del proyecto Planify configurando correctamente el entorno de desarrollo y conectando el proyecto a un repositorio de control de versiones como es GitHub.
+
+### Conocimientos previos necesarios
+- Instalación de Angular CLI (sección 1)
+- Creación de un proyecto Angular (sección 2)
+
+### Pasos sugeridos
+1. Ejecuta `ng new planify` y selecciona el preprocesador CSS de tu preferencia.
+2. Desactiva el SSR (Server-Side Rendering) cuando el CLI te lo pregunte.
+3. Verifica que la aplicación arranca correctamente con `ng serve`.
+4. Crea un repositorio en GitHub y sube el proyecto realizando el primer commit.
+5. Comprueba que el `.gitignore` excluye `node_modules` y los archivos de entorno.
+
+### Resultado esperado
+La aplicación arranca en `http://localhost:4200` y el proyecto está subido a GitHub con al menos un commit inicial.
+
+### Ampliación (opcional)
+Configura Render para desplegar automáticamente la aplicación en cada push a `main`.
 
 # 3. Estructura de un proyecto Angular
 
@@ -90,7 +251,7 @@ Dentro de la carpeta src/app se encuentra el componente principal de la aplicaci
     
     Todo componente tiene una clase Controlador decorada con @Component donde se definen propiedades y métodos que están disponibles en su template.
     
-    ```jsx
+    ```ts
     @Component({
     selector: 'app-root',
     imports: [RouterOutlet],
@@ -102,7 +263,6 @@ Dentro de la carpeta src/app se encuentra el componente principal de la aplicaci
     ¿Qué opciones de configuración estoy pasando en los metadatos?
     
     - selector: etiqueta que será usada para importar el componente en un documento HTML. En este ejemplo, cuando se use la etiqueta <app-root> <app-root/> se reemplazará por todo el contenido del componente indicado.
-    - standalone: marca el componente como independiente.
     - imports: se emplea para especificar otros módulos que necesita el componente. Esto es útil cuando el componente necesita funcionalidades de otros módulos.
     - templateURL: la ruta dónde se encuentra el template que quieres vincular al componente.
     - styleURL: ruta donde se encuentra el archivo que contiene los estilos del componente.
@@ -114,7 +274,7 @@ Dentro de la carpeta src/app se encuentra el componente principal de la aplicaci
 
 # 4. Instalación de Bootstrap en Angular
 
-Bootstrap es un popular **framework de CSS** que facilita el desarrollo de aplicaciones web con diseños modernos, adaptativos y consistentes. Proporciona una serie de **estilos predefinidos**, **componentes** y **utilidades CSS** para la creación rápida de interfaces atractivas y responsive, es decir, que se adaptan automáticamente a diferentes tamaños de pantalla (escritorios, tablets, móviles, etc.).
+Bootstrap es un popular **framework** que facilita el desarrollo de aplicaciones web con diseños modernos, adaptativos y consistentes. Proporciona una serie de **estilos predefinidos**, **componentes** y **utilidades** para la creación rápida de interfaces atractivas y responsive, es decir, que se adaptan automáticamente a diferentes tamaños de pantalla (escritorios, tablets, móviles, etc.).
 
 ## 4.1. ¿Cómo funciona Bootstrap?
 
@@ -143,7 +303,7 @@ Existen varias formas de instalar Bootstrap en un proyecto Angular. La forma en 
 
 Para instalar el módulo de Boostrap desde node tenemos que lanzar el siguiente comando desde la terminal de nuestro proyecto:
 
-```tsx
+```ts
 npm install bootstrap@5.3.3
 npm install bootstrap-icons
 ```
@@ -189,13 +349,41 @@ En este ejemplo las columnas se dividen en partes iguales de 4 columnas cada una
 
 En dispositivos medianos y más grandes estas columnas se mostrarán en una sola fila. En dispositivos más pequeños se ajustarán automáticamente en filas de una sola columna.
 
-## RETO: Instalación de Bootstrap.
+---
 
-Realiza la instalación de Bootstrap y Bootstrap Icons en tu proyecto Planify y verifica que este funciona correctamente borrando todo el contenido del archivo app-component.html y añadiendo algún componente de Bootstrap.
+## RETO 4.1: Instalación de Bootstrap
+
+**Dificultad:** Básica
+
+### Objetivo
+Instalar Bootstrap y Bootstrap Icons en el proyecto Planify y verificar que ambas librerías funcionan correctamente antes de comenzar a maquetar los componentes.
+
+### Conocimientos previos necesarios
+- Estructura de un proyecto Angular (sección 3)
+- Instalación de Bootstrap (sección 4)
+
+### Pasos sugeridos
+1. Instala Bootstrap con `npm install bootstrap bootstrap-icons`.
+2. Añade las rutas de los estilos en el array `styles` del archivo `angular.json`:
+   - `node_modules/bootstrap/dist/css/bootstrap.min.css`
+   - `node_modules/bootstrap-icons/font/bootstrap-icons.css`
+3. Añade el script de Bootstrap en el array `scripts` de `angular.json`:
+   - `node_modules/bootstrap/dist/js/bootstrap.bundle.min.js`
+4. Borra el contenido de `app.component.html` y añade un botón de Bootstrap para comprobar los estilos.
+5. Comprueba que Bootstrap Icons funciona añadiendo `<i class="bi bi-check-circle"></i>`.
+
+### Resultado esperado
+La aplicación muestra un botón con los estilos de Bootstrap aplicados y un icono de Bootstrap Icons correctamente renderizado.
+
+### Ampliación (opcional)
+Explora la documentación de Bootstrap y añade una `card` y un `badge` para familiarizarte con los componentes que usarás a lo largo de Planify.
 
 
 
 # 5. Componentes.
+
+> [!NOTE]
+> En Angular 19 los componentes son **standalone** por defecto. No es necesario declarar `standalone: true` explícitamente en el decorador `@Component`. Si ves esta propiedad en código de versiones anteriores de Angular, puedes ignorarla.
 
 En Angular un componente es una de las piezas fundamentales de la aplicación. Los componentes son bloques de funcionalidades independientes y reutilizables que controlan una parte de la interfaz gráfica de usuario. Como hemos mencionado anteriormente, cada componente tiene su controlador, su plantilla HTML, su hoja de estilos y su archivo de pruebas.
 
@@ -205,17 +393,23 @@ Toda aplicación en Angular cuenta con un componente principal AppComponent, des
 
 La forma más sencilla que tenemos de crear un componente es usando la consola de Angular, mediante el siguiente comando:
 
-```jsx
+```bash
+# Sintaxis para genera un nuevo componente
+ng generate component <ubicación>/<nombre_componente>
+
+# Ejemplo de cómo crear un componente navbar dentro de un contenedor llamado components
 ng generate component components/navbar
 ```
 
-En la anterior línea hemos creado un componente llamado navbar dentro del contenedor components/ para mejorar su organización.
+Para mantener una organización adecuada de nuestro proyecto, todos los componentes se crearán dentro del contenedor *components*.
 
-Todo componente cuenta con un selector que nos permitirá utilizarlo dentro de otro componente, por ejemplo, dentro del componente principal. El selector básicamente lo que establece es el nombre de la etiqueta que se deberá usar para importar dicho componente.
+Como vimos anteriormente, los componentes tienen un selector que nos permitirá utilizarlo dentro de otro componente, por ejemplo, dentro del componente principal *app.component*. El selector establece es el nombre de la etiqueta HTML que se deberá usar para poder importarlo en otro componente. Cuando se renderice el componente se reemplazará la etiqueta del selector por todo el contenido del componente al que hace referencia. 
 
-Por ejemplo, si accedemos a la clase del componente que hemos creado podremos observar que dentro del decorador @component existe una propiedad llamada selector. Esta es la propiedad que define el nombre de la etiqueta.
+Por ejemplo, si accedemos a la clase del componente *navbar* que hemos creado en el ejemplo anterior, podemos  observar que el selector de dicho componente es *app-navbar*.
 
-```tsx
+```ts
+//navbar.component.ts
+
 import { Component } from '@angular/core';
 @Component({
   selector: 'app-navbar',
@@ -227,9 +421,11 @@ export class NavbarComponent {
 }
 ```
 
-Para poder usar este componente en nuestro proyecto, primeramente, será necesario añadirlo a la propiedad `imports`  de la clase AppComponent y posteriormente lo importaremos dentro del documento HTML empleando el nombre de su etiqueta.
+Para poder visualizar el componente *navbar*, primeramente, será necesario importarlo en la clase del componente principal *app.component y posteriormente utilizaremos la etiqueta *<app-navbar></app-navbar>* dentro del HTML de la plantilla del mismo componente, para que sea remplazada por el contenido del navbar.
 
-```tsx
+```ts
+//app.component.ts
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -241,71 +437,86 @@ Para poder usar este componente en nuestro proyecto, primeramente, será necesar
 ```
 
 ```html
-app-navbar></app-navbar>
+<!-- app.component.html -->
+<app-navbar></app-navbar>
 ```
 
-### RETO. Creación de los componentes de Planify.
+---
 
-El objetivo de este reto es comenzar a crear los diferentes componentes
-que conformarán nuestra aplicación Planify y que iremos desarrollando en futuros retos. Para ello, será necesario crear la siguiente estructura de componentes:
+## RETO 5.1: Creación de los componentes de Planify
 
-`src/app/componentes/` → carpeta que contendrá todos los componentes creados. No es necesario crearla, pero sí indicarla en la ruta a la hora de crear los siguientes componentes.
+**Dificultad:** Básica
 
-- `navbar/` → componente que contendrá la barra de navegación de nuestra aplicación. Ejemplo de creación: 
-```bash 
-ng generate component components/navbar
-```
-- `home/` → componente que contendrá la pantalla inicial de la aplicación.
+### Objetivo
+Crear la estructura completa de componentes que conformará la aplicación Planify, organizándolos en carpetas según su dominio funcional.
 
-- `footer/` → componente que contendrá el footer de nuestra aplicación.
+### Conocimientos previos necesarios
+- Creación e importación de componentes (sección 5.1)
+- Angular CLI: `ng generate component`
 
-- `auth/` → carpeta que contendrá los componentes de autenticación y registro.
+### Pasos sugeridos
+1. Genera los componentes de navegación y estructura base:
+   ```bash
+   ng generate component components/navbar
+   ng generate component components/home
+   ng generate component components/footer
+   ```
+2. Genera los componentes de autenticación:
+   ```bash
+   ng generate component components/auth/signin
+   ng generate component components/auth/login
+   ```
+3. Genera los componentes de gestión de tareas:
+   ```bash
+   ng generate component components/task/tasklist
+   ng generate component components/task/taskform
+   ng generate component components/task/taskresume
+   ```
+4. Genera los componentes del dashboard:
+   ```bash
+   ng generate component components/dashboard
+   ng generate component components/dashboard/profile
+   ng generate component components/dashboard/stats
+   ```
+5. Verifica que la estructura de carpetas resultante en `src/app/components/` coincide con la imagen siguiente.
 
-  - `sigin/` → componente de registro.
-
-  - `login/` → componente para iniciar sesión.
-
-- `task/` → carpeta que contendrá los componentes relacionados con la gestión de tareas.
-
-  - `tasklist/` → componente que mostrará todas las tareas
-
-  - `taskform/`→ componente para crear o editar una tarea.
-
-  - `taskresume/` → componente que mostrará de manera resumida una tarea.
-    
-- `dashboard` -> componente dónde se mostrarán los siguientes componentes hijos.
-  
-  - `profile` -> componente que mostrará el perfil de un usuario.
-  
-  - `stats` -> componente que mostrará las estadísticas de un usuario.
-
-El resultado tras la creación de los componentes debe ser el siguiente:
-
+### Resultado esperado
+La estructura de carpetas generada debe ser la siguiente:
 
 ![EstructuraComponentes](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/reto-estructura-componentes.png)
 
+### Ampliación (opcional)
+Añade una ruta temporal para cada componente en `app.routes.ts` y verifica que Angular puede cargar cada uno navegando manualmente a su ruta.
 
-### RETO. Configurando el Navbar y Footer.
 
-Modifica la plantilla de los componentes `navbar` y añade una barra de navegación de Bootstrap. Modifica el HTML del componente de Bootstrap, cambia el nombre de la app y añade las siguientes opciones al menú:
- - Home
- - Tasks
- - Dashboard
- - Signin
- - Login
- - Logout
+---
 
-Modifica la plantilla del componente `footer` y añade un pie de página de bootstrap.
+## RETO 5.2: Configurando el Navbar y Footer de Planify
 
-Una vez modificada la plantilla de ambos componentes, importalos en el componente principal `app-component.`. Añade también en medio de ambos componentes el Home. La estructura de componentes deberá quedar así:
+**Dificultad:** Básica
+
+### Objetivo
+Maquetar la barra de navegación y el pie de página de Planify usando componentes de Bootstrap e integrarlos en el componente raíz de la aplicación.
+
+### Conocimientos previos necesarios
+- Creación e importación de componentes (sección 5.1)
+- Documentación de Bootstrap: Navbar y Footer
+
+### Pasos sugeridos
+1. En la plantilla de `NavbarComponent`, añade una barra de navegación de Bootstrap con el nombre de la aplicación ("Planify") y las siguientes opciones de menú: Home, Tasks, Dashboard (desplegable que debe contener las opciones: Profile y Stats), Signin, Login, Logout.
+2. En la plantilla de `FooterComponent`, añade un pie de página de Bootstrap con el texto de copyright.
+3. Importa ambos componentes y el `TaskListComponent`  en `AppComponent` y añádelos a la plantilla de `app.component.html`, dejando el `TaskListComponent` entre medias.
+4. Verifica que la estructura de componentes en `app.component.html` es la siguiente:
 
 ![OrganizacionComponentes](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/reto-organizacion-componentes.png)
 
-
-
-Tras realizar este reto nuestra aplicación debe tener el siguiente aspecto:
+### Resultado esperado
+La aplicación muestra la barra de navegación en la parte superior, el footer en la inferior y el componente Home en el centro, con el siguiente aspecto:
 
 ![NavbarFooter](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/reto-navbar-footer.png)
+
+### Ampliación (opcional)
+Haz que el navbar sea responsivo activando el botón de menú hamburguesa de Bootstrap para pantallas pequeñas.
 
 ## 5.2. Ciclo de vida de un componente.
 
@@ -341,7 +552,7 @@ Para poder implementar los hooks es necesario que la clase del componente implem
 
   En el siguiente fragmento de código se muestra un ejemplo:
 
-```typescript
+```ts
 export class TaskListComponent implements OnInit, OnDestroy {
   tasks: Task[] = [];
   subscription: any;
@@ -365,13 +576,35 @@ export class TaskListComponent implements OnInit, OnDestroy {
 
 ```
 
-## Reto: Prueba los ciclos del componente home.
+---
 
-El objetivo de este reto es mostrar en consola el orden en el que Angular ejecuta los principales hooks del ciclo de vida del componente Home. Implementa todas las interfaces estudiadas y sus métodos y muestra por consola un mensaje que identifique cada una de las fases del ciclo de vida.
+## RETO 5.3: Ciclo de vida del HomeComponent de Planify
+
+**Dificultad:** Básica
+
+### Objetivo
+Practicar los hooks del ciclo de vida implementándolos en el `HomeComponent` de Planify para inicializar y limpiar datos de tareas de forma correcta.
+
+### Conocimientos previos necesarios
+- Componentes en Angular (sección 5.1)
+- Ciclo de vida de un componente (sección 5.2)
+
+### Pasos sugeridos
+1. Declara en `HomeComponent` un array `tareas` con al menos tres tareas de ejemplo (objetos con `id`, `title`, `status` y `priority`).
+2. Implementa `ngOnInit`: asigna el array de tareas a la propiedad `tareas` y muestra en consola el mensaje `"HomeComponent iniciado: X tareas cargadas"`.
+3. Implementa `ngOnChanges`: muestra en consola `"HomeComponent: cambio detectado en las propiedades de entrada"` (aunque no tenga inputs todavía, el hook debe estar presente).
+4. Implementa `ngOnDestroy`: muestra en consola `"HomeComponent destruido: limpiando recursos"`.
+5. Muestra en la plantilla un listado con el título de cada tarea usando `@for`.
+
+### Resultado esperado
+Al navegar al componente `/home`, la consola muestra los mensajes de `ngOnInit` con el número de tareas cargadas. Al salir de la ruta, se muestra el mensaje de `ngOnDestroy`.
+
+### Ampliación (opcional)
+Añade `ngDoCheck` y muestra en consola cuántas veces se ejecuta al interactuar con la página. Reflexiona sobre por qué no es recomendable usarlo para lógica costosa.
 
 # 6. Sintaxis de la plantilla(Template Syntax).
 
-En angular cada componente tiene una plantilla asociada dónde se visualizará la información de este. Estas plantillas son archivos .html en cuyo interior podemos encontrar código HTML, sin embargo, también se puede usar una sintaxis especial que permitirá añadirle un comportamiento dinámico a nuestra plantilla.
+Cada componente tiene una plantilla asociada dónde se visualizará la información de este. Estas plantillas son archivos .html en cuyo interior encontraremos principalmente código HTML, sin embargo, también se puede usar una sintaxis especial que permitirá añadirle un comportamiento dinámico al contenido de la misma.
 
 La sintaxis de las plantillas nos permitirá vincular el HTML con la lógica del componente (TypeScript) creando una interfaz dinámica y reactiva.
 
@@ -383,7 +616,8 @@ Para poder indicarle al framework que evalué una expresión de controlador usar
 
 Supongamos que tenemos una propiedad llamada titulo en el controlador del componente Home:
 
-```tsx
+```ts
+// home.component.ts
 import { Component } from '@angular/core';
 
 @Component({
@@ -396,6 +630,9 @@ export class HomeComponent {
 
   title = '@joseprofeinformatica';
 
+  obtenerMensaje(){
+    return "Hola, soy @joseprofeinformatica"
+  }
 }
 
 ```
@@ -425,6 +662,22 @@ Al ejecutar este código, el navegador renderizará así:
     <p>Mensaje: {{ obtenerMensaje() }}</p>
     ```
 
+## 6.2. Tipos de enlace de datos.
+
+Angular ofrece cuatro mecanismos para vincular datos entre el controlador y la plantilla. Es útil conocerlos de un vistazo antes de profundizar en cada uno:
+
+| Tipo | Dirección | Sintaxis | Ejemplo |
+|------|-----------|----------|---------|
+| **Interpolación** | Componente → Vista | `{{ expresión }}` | `{{ task.title }}` |
+| **Property Binding** | Componente → Vista | `[propiedad]="expresión"` | `[disabled]="loading"` |
+| **Event Binding** | Vista → Componente | `(evento)="método()"` | `(click)="deleteTask()"` |
+| **Two-way Binding** | Componente ↔ Vista | `[(ngModel)]="propiedad"` | `[(ngModel)]="search"` |
+
+Los tres primeros tipos se estudian en detalle en las secciones 6.1, 10 y 8 respectivamente. El enlace bidireccional se cubre en la sección 9.
+
+> [!NOTE]
+> En Angular moderno se recomienda usar **Signals** (`signal()`, `computed()`) en lugar de propiedades simples para el estado del componente. Con Signals la actualización de la vista es más eficiente porque Angular solo repinta exactamente el elemento que cambió.
+
 ## 6.3. Directivas.
 
 Las directivas son instrucciones que le indican al framework cómo renderizar los diferentes elementos. Esto permitirá modificar la estructura del DOM: aplicar estilos, añadir comportamientos, realizar operaciones condicionales, etc.
@@ -435,29 +688,72 @@ Las directivas se dividen en tres categorías:
 - Directivas de Atributo.
 - Directivas Personalizadas.
 
-**IMPORTANTE!** Para poder emplear las directivas es necesario importar el módulo `CommonModule` en la clase del componente.
+> [!IMPORTANT]
+> Para poder emplear las directivas es necesario importar el módulo `CommonModule` en la clase del componente donde se vayan a usar.
 
-Para explicar las directivas trabajaremos con un componente que tendrá la siguiente información:
+Para explicar las directivas incluiremos en la clase del componente TaskList la siguiente información:
 
-Dado el contenido del controlador:
+```ts
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 
-```tsx
-  edad = 40;
+@Component({
+  selector: 'app-tasklist',
+  imports: [],
+  templateUrl: './tasklist.component.html',
+  styleUrl: './tasklist.component.css'
+})
+export class HomeComponent {
 
-  esMayorEdad=true;
-
-  articulos = [
-  { codigo: 1, descripcion: 'naranjas', precio: 3 },
-  { codigo: 2, descripcion: 'manzanas', precio: 5 },
-  { codigo: 3, descripcion: 'peras', precio: 1 },
-  { codigo: 4, descripcion: 'plátanos', precio: 2 },
-  { codigo: 5, descripcion: 'kiwis', precio: 4 },
-  { codigo: 6, descripcion: 'uvas', precio: 3 },
-  ];
-  
-  numeroAleatorio(){
-    return Math.floor(Math.random()*3)+1;
+  tasks = [
+  {
+    id: 'task-001',
+    title: 'Preparar presentación de Angular',
+    description: 'Crear diapositivas sobre componentes, servicios y rutas.',
+    priority: 'high',
+    status: 'in-progress',
+    createdAt: '2026-04-07T09:00:00',
+    dueAt: '2026-04-10T18:00:00'
+  },
+  {
+    id: 'task-002',
+    title: 'Corregir prácticas de alumnos',
+    description: 'Revisar los ejercicios de Angular entregados por el grupo.',
+    priority: 'high',
+    status: 'pending',
+    createdAt: '2026-04-07T10:30:00',
+    dueAt: '2026-04-09T23:59:00'
+  },
+  {
+    id: 'task-003',
+    title: 'Comprar material escolar',
+    description: 'Adquirir cuadernos, rotuladores y carpetas.',
+    priority: 'medium',
+    status: 'completed',
+    createdAt: '2026-04-06T17:00:00',
+    dueAt: '2026-04-08T14:00:00'
+  },
+  {
+    id: 'task-004',
+    title: 'Preparar examen trimestral',
+    description: 'Diseñar preguntas sobre componentes, servicios y formularios reactivos.',
+    priority: 'high',
+    status: 'pending',
+    createdAt: '2026-04-07T11:15:00',
+    dueAt: '2026-04-15T09:00:00'
+  },
+  {
+    id: 'task-005',
+    title: 'Actualizar contenido de Planify',
+    description: 'Añadir módulo de categorías y pruebas de visualización.',
+    priority: 'low',
+    status: 'completed',
+    createdAt: '2026-04-05T08:45:00',
+    dueAt: '2026-04-12T20:00:00'
   }
+  ];
+}
+
 ```
 
 ### 6.3.1. Directivas estructurales:
@@ -468,190 +764,419 @@ Ejemplos de directivas estructurales:
 
 - `*ngIf`: renderiza un elemento del DOM si se cumple una determinada expresión booleana.
 
-```html
-<p *ngIf="esMayorEdad">La persona es mayor de Edad</p>
-```
-
 - `*ngFor:` renderiza un conjunto de elementos de forma repetida en función de una colección de objetos.
-
-```html
-<table>
-<tr *ngFor="let articulo of articulos">
-   <td>{{articulo.codigo}}</td>
-    <td>{{articulo.descripcion}}</td>
-    <td>{{articulo.precio}}</td>
-</tr>
-</table>
-```
 
 - **`*ngSwitch`, `*ngSwitchCase`, y `*ngSwitchDefault`**: Permiten una lógica de control similar a `switch`, donde se evalúa una expresión y se muestra un bloque específico.
 
 ```html
-<div [ngSwitch]="numeroAleatorio()">
-<p *ngSwitchCase="1">El numero es un 1</p>
-<p *ngSwitchCase="2">El numero es un 2</p>
-<p *ngSwitchDefault>El numero es un 3</p>
+<div class="container">
+    <table class="table table-striped" *ngIf="tasks.length > 0">
+        <thead>
+            <tr>
+                <th scope="col">TITLE</th>
+                <th scope="col">DESCRIPTION</th>
+                <th scope="col">PRIORITY</th>
+                <th scope="col">STATUS</th>
+                <th scope="col">DUE AT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let task of tasks">
+                <td>{{task.title}}</td>
+                <td>{{task.description}}</td>
+                <td>
+                    <span [ngSwitch]="task.priority">
+                        <span *ngSwitchCase="'high'">Alta</span>
+                        <span *ngSwitchCase="'medium'">Media</span>
+                        <span *ngSwitchDefault="'low'">Baja</span>
+                    </span>
+                </td>
+                <td>
+                    <span [ngSwitch]="task.status">
+                        <span *ngSwitchCase="'pending'">Pendiente</span>
+                        <span *ngSwitchCase="'in-progress'">En progreso</span>
+                        <span *ngSwitchDefault="'completed'">Completada</span>
+                    </span>
+                </td>
+                <td>{{task.dueAt}}</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 ```
+
 
 ### 6.3.2. Nueva sintaxis para el flujo de control (New Control Flow Syntax).
 A partir de Angular 17 se introduce una nueva sintaxis para controlar el flujo de nuestros elementos. La principal diferencia es que no es necesario introducirlas dentro de ninguna etiqueta HTML y que usan el caracter `@`. A continuación se muestran varios ejemplos:
 
 - `@if` → nos permitirá controlar si se añadirán bloques de código HTML según si se cumple o no una determinada condición:
 
-```html
-@if (edad>=18) {
-  <p>Es mayor de edad.</p>
-} @else {
-  <p>Es menor de edad.</p>
-}
-```
-
 - `@for` → nos permitirá generar muchos elementos HTML a partir del recorrido de un conjunto de elementos:
-
-```html
-  @for(articulo of articulos; track articulo.codigo) {
-    <tr>
-      <td>{{articulo.codigo}}</td>
-      <td>{{articulo.descripcion}}</td>
-      <td>{{articulo.precio}}</td>
-    </tr>
-    }@empty {
-      <li> There are no items. </li>
-     }
-```
 
 - `@switch/@case/@default` → nos permitirá mostrar una estructura de código u otra según la expresión evaluada, así como mostrar una estructura por defecto en el supuesto que no se cumpla ninguna condición. A continuación se muestra un ejemplo de cómo se evalúa la ejecución de una función que genera números aleatorios entre 1 y 3:
 
 ```html
-  @switch (numeroAletorio()) {
-    @case (1) {
-      <p>Uno</p>
-    }
-    @case (2) {
-      <p>Dos</p>
-    }
-    @case (3) {
-      <p>Tres</p>
-    }
+<div class="container">
+
+  @if (tasks.length > 0) {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">TITLE</th>
+          <th scope="col">DESCRIPTION</th>
+          <th scope="col">PRIORITY</th>
+          <th scope="col">STATUS</th>
+          <th scope="col">DUE AT</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        @for (task of tasks; track task.id) {
+          <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+
+            <td>
+              @switch (task.priority) {
+                @case ('high') {
+                  <span>Alta</span>
+                }
+                @case ('medium') {
+                  <span>Media</span>
+                }
+                @default {
+                  <span>Baja</span>
+                }
+              }
+            </td>
+
+            <td>
+              @switch (task.status) {
+                @case ('pending') {
+                  <span>Pendiente</span>
+                }
+                @case ('in-progress') {
+                  <span>En progreso</span>
+                }
+                @default {
+                  <span>Completada</span>
+                }
+              }
+            </td>
+
+            <td>{{ task.dueAt }}</td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+  } @else {
+    <div class="alert alert-info">
+      No hay tareas disponibles
+    </div>
   }
+
+</div>
 ```
 ### 6.3.3 `ng-container`
 
 `<ng-container>` es un contenedor lógico que no se renderiza en el DOM.
 Sirve para agrupar elementos o aplicar directivas estructurales (*ngIf, *ngFor, @if, @for, etc.) sin añadir nodos extra al HTML.
 
-En el siguiente fragmento de código se ha tenido que añadir una etiqueta `<div>`,que se mostrará en el DOM, para controlar la visibilidad de un conjunto de subetiquetas en el DOM.
+En el siguiente fragmento de código se ha tenido que añadir una etiqueta `<span>`,que se mostrará en el DOM, para controlar la visibilidad de un conjunto de subetiquetas.
 
 ```html
-<div *ngIf="usuario">
-  <h2>Bienvenido {{ usuario.nombre }}</h2>
-  <p>Tienes {{ usuario.mensajes }} mensajes.</p>
-</div>
+<span [ngSwitch]="task.status">
+  <span *ngSwitchCase="'pending'"">Pendiente</span>
+  <span *ngSwitchCase="'in-progress'"">En progreso</span>
+  <span *ngSwitchDefault="'completed'"">Completada</span>
+</span>
 ```
 
 Para evitar esta casuística se podría usar la etiqueta `<ng-container>`:
 
 ```html
-<ng-container *ngIf="usuario">
-  <h2>Bienvenido {{ usuario.nombre }}</h2>
-  <p>Tienes {{ usuario.mensajes }} mensajes.</p>
+<ng-container [ngSwitch]="task.status">
+  <span *ngSwitchCase="'pending'"">Pendiente</span>
+  <span *ngSwitchCase="'in-progress'"">En progreso</span>
+  <span *ngSwitchDefault="'completed'"">Completada</span>
 </ng-container>
 ```
 ### 6.3.4 `ng-template`
-`<ng-template>` define un bloque de código HTML que Angular no renderiza de inmediato, sino que guarda como una plantilla, puediéndose controlar su visibilidad según determinadas acciones.
+`<ng-template>` define un bloque de código HTML que Angular no renderiza de inmediato, sino que guarda como una plantilla, pudiéndose controlar su visibilidad según determinadas acciones.
 
-En el siguiente ejemplo se muestra cómo se controla la visiblidad de un bloque de código HTML según si existe o no un usuario. Si el usuario existe se muestra el mensaje de bienvenida, de lo contrario, se muestra el contenido del `ng-template` llamado #noUsario.
+En el siguiente ejemplo se muestra cómo controlar la visibilidad del bloque `#noTask`. Si el listado de tareas no está vacío, se mostrará una tabla con estas, de lo contrario, se mostrará el bloque `#noTask` que mostrará un mensaje indicando que no existen tareas.
 
 ```html
-<ng-template #noUsuario>
-  <p>No hay usuario logueado.</p>
+<ng-template #noTasks>
+  <p>No existen tareas.</p>
 </ng-template>
 
-<ng-container *ngIf="usuario; else noUsuario">
-  <p>Bienvenido {{ usuario.nombre }}!</p>
+<ng-container *ngIf="tasks.length > 0; else noTasks">
+  <table>...</table>
 </ng-container>
 ```
 
 ### 6.3.5. Directivas de atributo.
 
-Son aquellas que modifican la apariencia o el comportamiento de un elemento en el DOM. A diferencia de las directivas estructurales no cambian la estructura del DOM.
+Son aquellas que modifican la apariencia o el comportamiento de un elemento en el DOM. A diferencia de las directivas estructurales, estas no cambian la estructura del DOM.
 
 Ejemplos de directivas de atributo:
 
 - **`ngClass`**: Añade o elimina clases CSS en un elemento de acuerdo con una expresión.
 
 ```html
+<!--EJEMPLO 1: Cambia el color del badge según la prioridad de la tarea -->
 
-<p [ngClass]="{'activo': esActivo, 'inactivo': !esActivo}">Texto con clases dinámicas.</p>
+<span class="badge" [ngClass]="{
+  'bg-danger': task.priority === 'high',
+  'bg-warning text-dark': task.priority === 'medium',
+  'bg-info': task.priority === 'low'
+}">
+  @switch (task.priority) {
+    @case ('high') { Alta }
+    @case ('medium') { Media }
+    @default { Baja }
+  }
+</span>
+
+<!-- RESULTADO del HTML renderizado -->
+<span class="badge" class="bg-danger">Alta</span>
+<span class="badge" class="bg-warning">Media</span>
+<span class="badge" class="bg-info">Baja</span>
 
 ```
 
 - **`ngStyle`**: Cambia estilos en línea de un elemento basados en una expresión.
 
 ```html
-<p [ngStyle]="{'color': colorTexto}">Texto con estilo dinámico.</p>
+<!--EJEMPLO 1: Tacha la fila si la tarea está completada y reduce la opacidad -->
+
+<tr [ngStyle]="{
+        'text-decoration': task.status === 'completed' ? 'line-through' : 'none',
+        'opacity': task.status === 'completed' ? '0.6' : '1'}">
+
+<!-- RESULTADO: HTML renderizado para tarea completada-->
+<tr style="text-decoration:line-through;opacity:0.6">...</tr>
+
+<!--EJEMPLO 2: Pone en rojo la fecha si la tarea tiene una prioridad alta -->
+
+<td [ngStyle]="{'color': task.priority === 'high' ? 'red' : 'inherit'}">
+          {{ task.dueAt }}
+    </td>
+
+<!-- RESULTADO: HTML renderizado para tarea con prioridad alta-->
+<td style="color:red">{{ task.dueAt }}</td>
 ```
 
-- **`[hidden]`**: Muestra u oculta un elemento (es similar a `*ngIf`, pero mantiene el elemento en el DOM).
+---
 
-```html
-<p [hidden]="ocultar">Este texto puede ocultarse.</p>
-```
+## RETO 6.1: Funcionalidad componente TaskList
 
+**Dificultad:** Media
 
-## Reto : Funcionalidad componente TaskList.
+### Objetivo
+Implementar la funcionalidad básica del componente `TaskListComponent`: definir el modelo de datos `Task`, inicializar un listado de tareas de ejemplo y mostrarlo en una tabla de Bootstrap con colores según prioridad y estado.
 
-El objetivo del presente ejercicio consiste en implementar la funcionalidad básica del componente TaskListComponente, cuyo propósito es mostrar una tabla con las diferentes tareas que existen creadas en el sistema.
+### Conocimientos previos necesarios
+- Interpolación y directivas `@for` / `@if` (secciones 6.1 y 6.3)
+- Sintaxis de plantillas (sección 6)
 
-Para poder trabajar con las tareas, lo primero que es necesario realizar es modelar un objeto `Task`que la represente. Para ello, crea un archivo llamado `task.model.ts` en el directorio `src/app/models`dónde se implemente una clase llamada `Task` que contenga las siguientes propiedades:
+### Pasos sugeridos
+1. Crea el archivo `src/app/models/task.model.ts` con la siguiente interfaz:
+   ```ts
+    export type TaskPriority = 'low' | 'medium' | 'high';
+    export type TaskStatus = 'pending' | 'in-progress' | 'completed';
 
-- `id`
-- `nombre`
-- `descripción`
-- `prioridad` que puede ser, Baja, Media, Alta
-- `estado`que puede ser: Completada, En progreso y Pendiente.
-- `fecha de creación`
-- `fecha de expiración`
+    export interface Task {
+      id: string;
+      title: string;
+      description: string;
+      priority: TaskPriority;
+      status: TaskStatus;
+      createdAt: string;
+      dueAt: string;
+    }
+   ```
 
-Declara una propiedad, en el componente TaskList, llamada `tareas` e incicializa un listado de tareas tomando como referencia el objeto anteriormente definido.
+2. En el controlador de `TaskListComponent`, declara la propiedad `tasks: Task[]` e inicialízala con al menos cinco tareas de ejemplo. Puedes utilizar las proporcionadas en los ejemplos anteriores. Muy imporante indicar el tipo de dato del array.
 
-Modifica el código HTML del componente `TaskList` y añade una tabla de bootstrap dónde se deberá mostrar las siguientes propiedades de cada tarea: nombre, descripción, prioridad, estado, fecha de expiración, acciones.
+3. En la plantilla, añade una tabla de Bootstrap con las columnas: **Title**, **Description**, **Priority**, **Status**, **Due At**, **Actions**. Puedes utilizar como base la tabla indicada como ejemplo en la sección 6.3.2.
 
-**La tabla deberá cumplir los siguientes requisitos funcionales:**
+4. La prioridad de las tareas se debe mostar como un span de tipo badge. Investiga como insertar un badge de Bootstrap.
 
-- Se deberá mostrar una fila que actuará como encabezado con la información anteriormente mencionada de cada una de las tareas que han sido creadas en el controlador.
-- La celda que muestra la **prioridad** de cada una de las tareas deberá tener un fondo, aplicando para ello una clase concreta, según su valor:
-    - Si la prioridad es Baja → class=”table-success”
-    - Si la prioridad es Media → class=”table-warning”
-    - Si la prioridad es Alta → class=”table-danger”
-- La celda que muestra el **estado** de cada una de las tareas deberá tener un fondo, aplicando para ello una clase concreta, según su valor:
-    - Si el estado es Completada→ class=”table-success”
-    - Si el estado es En progreso→ class=”table-warning”
-    - Si el estado es Pendiente→ class=”table-danger”
-- Añade en las siguientes columnas los iconos para poder cambiar el estado y prioridad de las tareas:
-    - **Columna prioridad:**
-        - bi bi-arrow-up-circle-fill → solo se mostrará si la prioridad de una tarea es “Baja” o “Media” y la tarea no ha sido completada.
-        - bi bi-arrow-down-circle-fill → solo se mostrará si el estado de una tarea es “Alta” o “Media” y la tarea no ha sido completada.
-    - **Columna estado:**
-        - bi bi-play-fill → solo se mostrará si el estado de la tarea es “Pendiente”
-        - bi bi-check-lg → solo se mostrará si el estado de la tarea es “En proceso”
-        - bi bi-arrow-return-right → solo se mostrará si el estado de la tarea es “Completada”
-- En la columna **Acciones** se deberá mostrar los siguientes iconos:
-    - bi bi-pencil-square
-    - bi bi-trash
+5. Según la prioridad de la tarea, el badge será de un tipo diferente, por lo que será necesario cambiar su clase usando una directiva de clase [ngClass]:
+   - `'low'`  → `bg-info`
+   - `'medium'`  → `bg-warning text-dark`
+   - `'high'`  → `bg-danger`
 
-A continuación se muestra un ejemplo del resultado final de la tabla mostrada por el componente:
+6. Según el estado de la tarea, se mostrará un estilo diferente para la etiqueta span que muestra su estado, utilizando para ello la directiva de estilo [ngClass]:
+    - `'pending'`  → `text-danger fw-bold`
+    - `'in-progress'`  → `text-primary fw-bold`
+    - `'completed'`  → `text-success fw-bold`
+
+7. Si la tarea tiene una prioridad alta, se mostrará el color de la celda `Due At` en color rojo, de lo contrario, se le establecerá `inherit`.
+
+8. Cuando una tarea tenga el estado `Completed` se tachará (text-decoration:line-through) toda la fila dónde se muestra la información de esta y se cambiará la opacidad (opacity) del texto a 0.6. Todo ello usando se deberá implementar usando la directiva de estilo `[ngStyle]`.
+
+9. Añade los iconos de Bootstrap Icons en las columnas de priority y status:
+   - `bi-arrow-up-circle-fill` → visible si priority es `'low'` o `'medium'` y la tarea no está completada
+   - `bi-arrow-down-circle-fill` → visible si priority es `'high'` o `'medium'` y la tarea no está completada
+   - `bi-play-fill` → visible si status es `'pending'`
+   - `bi-check-lg` → visible si status es `'in-progress'`
+   - `bi-arrow-return-right` → visible si status es `'completed'`
+
+10. En la columna **Acciones**, añade los iconos `bi-pencil-square` y `bi-trash`.
+
+### Resultado esperado
+La tabla muestra las tareas con colores de fondo diferenciados por prioridad y estado, e iconos de acción en cada fila:
 
 ![TaskList Component](https://raw.githubusercontent.com/josearodriguezdaw/angular-tutorial/refs/heads/main/readme-images/tasklist-component.png)
 
-**Ampliación**: si visualizamos nuestra aplicación en un dispositivo móvil podemos observar cómo la tabla que hemos implementado en nuestra aplicación no se adapta adecuadamente al tamaño de la pantalla. Busca en la documentación oficial de Bootstrap, algún otro componente que te permita mostrar el listado de tareas de manera responsivo. Piensa cómo lo mostrarías en una aplicación Android.
+### Ampliación (opcional)
+La tabla no se adapta bien a pantallas pequeñas. Busca en la documentación de Bootstrap un componente alternativo como las tarjetas, para que sea más responsivo.
 
-## Reto: Información si no existen tareas.
 
-Utilizando la etiqueta `ng-template` crea un bloque de código HTML que muestre un mensaje informando que no existen tareas creadas si el array de tareas del controlador está vacío. De lo contrario, se deberá mostrar la tabla de tareas.
+---
 
-# 7. Event Binding.
+## RETO 6.2: Información si no existen tareas
+
+**Dificultad:** Básica
+
+### Objetivo
+Mejorar la experiencia de usuario en `TaskListComponent` mostrando un mensaje informativo cuando el array de tareas está vacío, en lugar de una tabla vacía.
+
+### Conocimientos previos necesarios
+- Directiva `@if` / `@else` (sección 6.3)
+
+### Pasos sugeridos
+1. En la plantilla de `TaskListComponent`, envuelve la tabla en un bloque `@if (tasks.length > 0)`.
+2. Añade un bloque `@else` que muestre un mensaje del estilo: `"No tienes tareas creadas. ¡Crea tu primera tarea!"`.
+3. Opcional: añade un icono de Bootstrap Icons y un botón "Nueva tarea" dentro del bloque vacío.
+4. Comprueba el comportamiento vaciando temporalmente el array `tasks` en el controlador.
+
+### Resultado esperado
+Cuando el array de tareas está vacío, la plantilla muestra el mensaje informativo en lugar de la tabla. Cuando hay tareas, se muestra la tabla con normalidad.
+
+
+# 7. Pipes.
+
+Los **pipes** son funciones que se usan directamente en la plantilla HTML para transformar o formatear datos antes de mostrarlos. No modifican el valor original en el controlador, solo cambian cómo se muestra.
+
+La sintaxis es: `{{ valor | nombrePipe }}` o con parámetros: `{{ valor | nombrePipe:parametro }}`
+
+## 7.1. Pipes integrados en Angular.
+
+Angular incluye una colección de pipes listos para usar. Los más útiles para Planify son:
+
+| Pipe | Uso | Ejemplo | Resultado |
+|------|-----|---------|-----------|
+| `date` | Formatea fechas | `{{ fecha \| date:'dd/MM/yyyy' }}` | `01/04/2026` |
+| `uppercase` | Texto en mayúsculas | `{{ 'hola' \| uppercase }}` | `HOLA` |
+| `lowercase` | Texto en minúsculas | `{{ 'HOLA' \| lowercase }}` | `hola` |
+| `titlecase` | Primera letra en mayúscula | `{{ 'hola mundo' \| titlecase }}` | `Hola Mundo` |
+| `number` | Formato numérico | `{{ 1234.5 \| number:'1.2-2' }}` | `1,234.50` |
+| `currency` | Formato moneda | `{{ 9.99 \| currency:'EUR' }}` | `€9.99` |
+| `json` | Convierte a JSON legible | `{{ objeto \| json }}` | `{ "id": 1, ... }` |
+| `slice` | Recorta arrays o strings | `{{ tareas \| slice:0:3 }}` | primeras 3 tareas |
+| `async` | Desuscribe Observables automáticamente | `{{ observable$ \| async }}` | valor del observable |
+
+> [!NOTE]
+> Para usar los pipes integrados (`DatePipe`, `UpperCasePipe`, etc.) es necesario importarlos en el componente. Puedes importarlos individualmente o importar `CommonModule` que los incluye todos.
+
+```ts
+import { DatePipe, UpperCasePipe } from '@angular/common';
+
+@Component({
+  imports: [DatePipe, UpperCasePipe],
+  ...
+})
+```
+
+**Ejemplo con fechas en Planify:**
+
+```html
+<!-- tasklist.component.html -->
+<td>{{ task.expirationDate | date:'dd/MM/yyyy' }}</td>
+<td>{{ task.title | titlecase }}</td>
+```
+
+**Encadenamiento de pipes:** se pueden usar varios pipes seguidos:
+
+```html
+{{ task.description | slice:0:50 | uppercase }}
+```
+
+## 7.2. Pipes con el pipe `async`.
+
+El pipe `async` es especialmente útil con Firebase u Observables porque se suscribe automáticamente al Observable y se desuscribe al destruir el componente, evitando fugas de memoria:
+
+```html
+<!-- En lugar de suscribirse en el controlador -->
+@for (tarea of tareas$ | async; track tarea.id) {
+  <tr>...</tr>
+}
+```
+
+## 7.3. Pipes personalizados.
+
+Cuando los pipes integrados no son suficientes, puedes crear uno propio. Por ejemplo, un pipe que trunca un texto si supera un número de caracteres:
+
+```bash
+ng generate pipe pipes/truncate
+```
+
+```ts
+// truncate.pipe.ts
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'truncate'
+})
+export class TruncatePipe implements PipeTransform {
+  transform(value: string, limit: number = 50): string {
+    if (!value) return '';
+    return value.length > limit ? value.substring(0, limit) + '...' : value;
+  }
+}
+```
+
+Uso en la plantilla:
+
+```html
+<td>{{ task.description | truncate:40 }}</td>
+```
+
+---
+
+## RETO 7.1: Pipes en la tabla de tareas de Planify
+
+**Dificultad:** Media
+
+### Objetivo
+Aplicar pipes integrados y un pipe personalizado en el componente `TaskList` para mejorar la presentación de los datos de las tareas.
+
+### Conocimientos previos necesarios
+- Interpolación y directivas (sección 6.1 y 6.3)
+- Pipes integrados de Angular (sección 7.1)
+- Pipes personalizados (sección 7.3)
+
+### Pasos sugeridos
+1. Aplica el pipe `date:'dd/MM/yyyy'` a la columna de fecha de expiración de la tabla de tareas.
+2. Aplica `titlecase` al nombre de cada tarea.
+3. Genera un pipe personalizado llamado `truncate` con `ng generate pipe pipes/truncate`.
+4. Implementa el pipe para que recorte la descripción de una tarea a 50 caracteres y añada `...` si se supera ese límite.
+5. Aplica el pipe `truncate` a la columna de descripción de la tabla.
+
+### Resultado esperado
+La tabla de tareas muestra las fechas formateadas en `dd/MM/yyyy`, los nombres con la primera letra en mayúscula, y las descripciones largas recortadas a 50 caracteres con puntos suspensivos.
+
+### Ampliación (opcional)
+Añade un parámetro al pipe `truncate` para que el número máximo de caracteres sea configurable desde la plantilla: `{{ task.description | truncate:30 }}`.
+
+---
+
+# 8. Event Binding.
 
 Angular permite enlazar eventos del DOM a métodos o funciones del componentes. Para enlazar eventos se usa la sintaxis `(evento)=”accion()”` en la etiqueta del elemento en cuestión al que queremos enlazar dicho evento.
 
@@ -670,9 +1195,9 @@ Angular permite enlazar eventos del DOM a métodos o funciones del componentes. 
     - `input`: Se dispara cuando el valor de un elemento de entrada se modifica (incluye el evento `keyup`).
 - accion() → método del controlador que se ejecutará cuando se capture el evento.
 
-## 7.1. Ejemplo de cómo capturar un evento click:
+## 8.1. Ejemplo de cómo capturar un evento click:
 
-```tsx
+```ts
 // app.component.ts
 import { Component } from '@angular/core';
 
@@ -700,7 +1225,7 @@ Cuando el usuario hace clic en el botón, el método mostrarMensaje() se ejecuta
 
 
 
-## 7.2. Obtener el elemento que ha desencadenado el evento.
+## 8.2. Obtener el elemento que ha desencadenado el evento.
 
 En Angular, puedes capturar el elemento que ha desencadenado un evento pasándole el objeto $event al método del componente. Este objeto $event contiene información detallada sobre el evento, incluido el elemento DOM que fue clicado.
 
@@ -708,7 +1233,7 @@ En Angular, puedes capturar el elemento que ha desencadenado un evento pasándol
 <button (click)="capturarElemento($event)">Haz clic aquí</button>
 ```
 
-```tsx
+```ts
 capturarElemento(event: Event) {
 	const elementoClicado = event.target as HTMLElement;  // Convertir el target a un elemento HTML
 
@@ -718,9 +1243,9 @@ capturarElemento(event: Event) {
 }
 ```
 
-## 7.3. Ejemplo de cómo capturar un evento de teclado keyup:
+## 8.3. Ejemplo de cómo capturar un evento de teclado keyup:
 
-```tsx
+```ts
 // app.component.ts
 import { Component } from '@angular/core';
 
@@ -746,33 +1271,142 @@ export class AppComponent {
   <input type="text" placeholder="Introduce un texto aquí!" (keyup)="mostrarText($event)"/>
 </div>
 ```
-### Ejercicio: Contador de números
+---
 
-Tu objetivo es desarrollar un componente en Angular que funcione como un contador. Este componente debe hacer lo siguiente:
+## RETO 8.1: Buscador de tareas en Planify
 
-1. **Mostrar un Texto**: Debe mostrar un número en la pantalla, que inicialmente será 0.
-2. **Incluir Dos Botones**:
-    - Un botón que incremente el número en 1 cada vez que se haga clic en él.
-    - Un botón que decrete el número en 1 cada vez que se haga clic en él.
-3. **Comportamiento Esperado**:
-    - Cuando el usuario haga clic en el botón de "Incrementar", el número mostrado debe aumentar en 1.
-    - Cuando el usuario haga clic en el botón de "Decrementar", el número mostrado debe disminuir en 1.
+**Dificultad:** Media
 
-## Reto. Funcionalidad iconos tasklist.
+### Objetivo
+Añadir un buscador en tiempo real al componente `TaskList` que filtre las tareas según el texto introducido por el usuario y muestre cuántos resultados se han encontrado.
 
-Implementa las siguientes funcionalidad a los iconos añadidos en la tabla del componente `tasklist` :
+### Conocimientos previos necesarios
+- Interpolación (sección 6.1)
+- Directivas `@for` e `@if` (sección 6.3)
+- Event Binding (sección 8)
 
-- **Columna prioridad:**
-    - bi bi-arrow-up-circle-fill → subirá la prioridad de la tarea seleccionada. Si la tarea tiene una prioridad baja pasará a ser media y si es media pasará a ser alta.
-    - bi bi-arrow-down-circle-fill → bajará la prioridad de la tarea seleccionada. Si la tarea tiene una prioridad alta pasará a ser media y si es media pasará a ser baja.
-- **Columna estado:**
-    - bi bi-play-fill → cambiará el estado de la tarea seleccionada a “En Progreso”.
-    - bi bi-check-lg → solo se mostrará si el estado de la tarea es “En proceso”
-    - bi bi-arrow-return-right → solo se mostrará si el estado de la tarea es “Completada”
-- En la columna **Acciones** se deberá mostrar los siguientes iconos:
-    - bi bi-pencil-square → implementa un método que muestre por consola “Editando Tarea”. Esta funcionalidad será implementada más adelante.
-    - bi bi-trash → borra la tarea seleccionada.
+### Pasos sugeridos
+1. Añade en el controlador de `TaskList` una propiedad `filtro: string = ''` y un getter `tareasFiltradas` que devuelva las tareas cuyo título o descripción contenga el texto de `filtro` (usa `filter` y `includes`).
+2. En la plantilla, añade encima de la tabla un `<input>` de tipo texto con el evento `(input)` apuntando a un método `onFiltro($event)` que actualice la propiedad `filtro`.
+3. Muestra debajo del input el número de resultados: `{{ tareasFiltradas.length }} tarea(s) encontrada(s)`.
+4. Sustituye el `@for` de la tabla para que itere sobre `tareasFiltradas` en lugar del array completo.
+5. Añade un bloque `@if` que muestre el mensaje `"No se han encontrado tareas"` cuando `tareasFiltradas.length === 0`.
 
+### Resultado esperado
+Al escribir en el buscador, la tabla se actualiza instantáneamente mostrando solo las tareas que coinciden con el texto introducido. El contador de resultados refleja el número de tareas visibles.
+
+### Ampliación (opcional)
+Añade un botón "Limpiar" que vacíe el filtro y restaure la lista completa de tareas.
+
+---
+
+## RETO 8.2: Funcionalidad iconos tasklist
+
+**Dificultad:** Media
+
+### Objetivo
+Dar funcionalidad a los iconos de la tabla del componente `TaskList` para que el usuario pueda cambiar la prioridad, el estado y borrar tareas directamente desde la lista.
+
+### Conocimientos previos necesarios
+- Event Binding con `(click)` (sección 8)
+- Directiva `@if` (sección 6.3)
+- Manipulación de arrays en TypeScript
+
+### Pasos sugeridos
+1. Implementa el método `increasePriority(task: Task)` que suba la prioridad: `'low'` → `'medium'` → `'high'`. Enlázalo al icono `bi-arrow-up-circle-fill`.
+2. Implementa el método `decreasePriority(task: Task)` que baje la prioridad: `'high'` → `'medium'` → `'low'`. Enlázalo al icono `bi-arrow-down-circle-fill`.
+3. Implementa el método `changeStatus(task: Task)` que avance el estado según el flujo: `'pending'` → `'in-progress'` → `'completed'` → `'pending'`. Enlázalo a los iconos de estado.
+4. Implementa el método `deleteTask(task: Task)` que elimine la tarea del array con `filter`. Enlázalo al icono `bi-trash`.
+5. Para el icono `bi-pencil-square`, implementa un método que muestre por consola `”Editando tarea: [title]”`. Esta funcionalidad se completará en secciones posteriores.
+
+### Resultado esperado
+Al hacer clic en los iconos, la prioridad y el estado de cada tarea se actualizan en la tabla de forma inmediata. Al hacer clic en el icono de borrar, la fila desaparece de la tabla.
+
+### Ampliación (opcional)
+Muestra un mensaje de confirmación en consola antes de borrar una tarea, indicando el título de la tarea que va a eliminarse.
+
+
+# 9. Two-Way Data Binding.
+
+El **two-way data binding** o enlace de datos bidireccional combina el **property binding** `[]` y el **event binding** `()` en una sola sintaxis. Permite que los cambios en la vista se reflejen automáticamente en el controlador y viceversa.
+
+La sintaxis para el two-way binding es `[()]` — conocida informalmente como **"banana in a box"** por la forma de los corchetes y los paréntesis.
+
+```html
+<input [(ngModel)]="nombreVariable" />
+```
+
+Esto es equivalente a escribir:
+
+```html
+<input [value]="nombreVariable" (input)="nombreVariable = $event.target.value" />
+```
+
+## 9.1. Ejemplo: campo de texto con vista en vivo.
+
+Supongamos que queremos que al escribir en un `<input>`, el texto aparezca inmediatamente en un `<p>` debajo:
+
+```ts
+// ejemplo.component.ts
+export class EjemploComponent {
+  nombre: string = '';
+}
+```
+
+```html
+<!-- ejemplo.component.html -->
+<input type="text" [(ngModel)]="nombre" placeholder="Escribe tu nombre" />
+<p>Hola, {{ nombre }}!</p>
+```
+
+Cada vez que el usuario escribe en el campo, `nombre` se actualiza en el controlador y la interpolación `{{ nombre }}` lo muestra en tiempo real.
+
+## 9.2. Requisito: importar `FormsModule`.
+
+> [!IMPORTANT]
+> Para usar `[(ngModel)]` es obligatorio importar `FormsModule` en el componente donde se vaya a utilizar.
+
+```ts
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-ejemplo',
+  imports: [FormsModule],
+  templateUrl: './ejemplo.component.html',
+})
+export class EjemploComponent {
+  nombre: string = '';
+}
+```
+
+---
+
+## RETO 9.1: Contador de caracteres en la descripción de una tarea
+
+**Dificultad:** Básica
+
+### Objetivo
+Añadir un contador de caracteres en tiempo real al campo de descripción del formulario de creación/edición de tareas de Planify, con un aviso visual cuando el usuario se acerca al límite permitido.
+
+### Conocimientos previos necesarios
+- Interpolación (sección 6.1)
+- Event Binding (sección 8)
+- Two-Way Data Binding (sección 9.1 y 9.2)
+
+### Pasos sugeridos
+1. En el controlador del componente de formulario de tareas, declara la constante `maxCaracteres: number = 200` y la propiedad `descripcion: string = ''`.
+2. Enlaza el `<textarea>` de descripción con `[(ngModel)]="descripcion"`.
+3. Muestra debajo del `<textarea>` el contador: `{{ descripcion.length }} / {{ maxCaracteres }}`.
+4. Añade un estilo condicional que muestre el contador en color naranja cuando supere el 80 % del límite y en rojo cuando lo supere.
+5. Deshabilita el botón de guardar con `[disabled]` cuando `descripcion.length > maxCaracteres`.
+
+### Resultado esperado
+Al escribir en el campo de descripción, el contador se actualiza al instante. Al acercarse al límite el texto cambia a naranja, y al superarlo cambia a rojo y el botón de guardar queda deshabilitado.
+
+### Ampliación (opcional)
+Muestra también una barra de progreso de Bootstrap (`progress-bar`) que refleje el porcentaje de caracteres usados respecto al máximo.
+
+---
 
 # 10. Property Binding.
 
@@ -786,7 +1420,7 @@ Fuente: [https://zainulebadd.medium.com/property-binding-in-angular-explained-6e
 
 A continuación se muestra un ejemplo de cómo usar property binding en Angular.
 
-```tsx
+```ts
 // archivo: app.component.ts
 import { Component } from '@angular/core';
 
@@ -804,7 +1438,7 @@ export class AppComponent {
 ```
 
 ```html
-<!-- archivo: app.component.html -->V
+<!-- archivo: app.component.html -->
 <h1 [textContent]="titulo"></h1> <!-- Binding a la propiedad textContent -->
 <img [src]="imagenUrl" alt="Descripción de la imagen"> <!-- Binding a la propiedad src -->
 <button [disabled]="!habilitarBoton">Enviar</button> <!-- Binding a la propiedad disabled -->
@@ -815,7 +1449,7 @@ export class AppComponent {
 - **`[disabled]="!habilitarBoton"`**: Vincula la propiedad `disabled` del botón al valor booleano de `habilitarBoton`. Si `habilitarBoton` es `false`, el botón estará deshabilitado.
 
 A continuación se muestra algunas de las propiedades que se pueden usar:
-
+- **`[hidden]`**: Muestra u oculta un elemento (es similar a `*ngIf`, pero mantiene el elemento en el DOM).
 - **`textContent`**: Establece el contenido de texto de un elemento.
 - **`innerHTML`**: Establece el contenido HTML de un elemento.
 - **`value`**: Utilizado con elementos de formulario como `<input>` o `<textarea>`, establece el valor del campo.
@@ -851,27 +1485,46 @@ Otro de los aspectos interesantes es que se puede agregar o quitar clases CSS de
 - **Interactividad**: Permite crear interfaces de usuario interactivas que responden a los cambios en los datos.
 - **Claridad**: Hace que el código sea más legible y mantenible al separar la lógica del componente de la presentación.
 
-### Ejercicio imagen aleatoria:
+---
 
-Tu objetivo es desarrollar un componente en Angular que muestre una imagen aleatoria cada vez que se presione un botón. Sigue estos pasos:
+## RETO 10.1: Estilo visual dinámico de tareas en Planify
 
-1. **Crear un Botón**:
-    - Debe haber un botón en la interfaz que tenga el texto "Imagen Aleatoria".
-2. **Mostrar una Imagen**:
-    - Debe haber un elemento HTML `<img>` en el componente que inicialmente no tendrá una URL establecida (puede estar vacío o mostrar un marcador de posición).
-3. **Cambiar la Imagen al Hacer Clic**:
-    - Cada vez que el usuario haga clic en el botón "Imagen Aleatoria", el componente debe generar un número aleatorio entre 1 y 10,000.
-    - Usa este número aleatorio para construir una URL de imagen. La URL debe tener el siguiente formato:
-        
-        ```html
-        https://picsum.photos/200/300?random=numero_aleatorio
-        ```
-        
-    - Cambia la propiedad `src` del elemento `<img>` con la nueva URL para mostrar la imagen.
-4. **Objetivo Final**:
-    - Al hacer clic en el botón, la imagen mostrada debe cambiar a una nueva imagen aleatoria.
+**Dificultad:** Básica
+
+### Objetivo
+Usar Property Binding para aplicar clases CSS y estilos dinámicos a las filas o tarjetas de tareas según su prioridad y estado, mejorando la legibilidad visual de la lista.
+
+### Conocimientos previos necesarios
+- Interpolación (sección 6.1)
+- Directiva `@for` (sección 6.3)
+- Property Binding (sección 10)
+
+### Pasos sugeridos
+1. Define en la hoja de estilos del componente `TaskList` las clases `priority-high`, `priority-medium` y `priority-low` con colores de fondo distintos (p. ej. rojo claro, amarillo claro, verde claro).
+2. En la plantilla, aplica la clase correspondiente a cada fila `<tr>` usando la sintaxis de enlace de clases:
+   ```html
+   <tr [class.priority-high]="task.priority === 'high'"
+       [class.priority-medium]="task.priority === 'medium'"
+       [class.priority-low]="task.priority === 'low'">
+   ```
+3. Deshabilita los botones de edición y borrado cuando el estado de la tarea sea `'completed'` usando `[disabled]="task.status === 'completed'"`.
+4. Usa `[title]` para añadir un tooltip descriptivo a los iconos de acción: `[title]="'Editar tarea: ' + task.title"`.
+
+### Resultado esperado
+Las filas de la tabla muestran colores de fondo distintos según la prioridad de cada tarea. Los botones de edición y borrado aparecen deshabilitados en las tareas completadas.
+
+### Ampliación (opcional)
+Añade también un enlace de estilo `[style.opacity]="task.status === 'completed' ? '0.5' : '1'"` para reducir la opacidad de las tareas completadas y distinguirlas visualmente del resto.
 
 # 11. Comunicación entre componentes.
+
+**En esta sección aprenderás a:**
+- Pasar datos de un componente padre a un hijo con `@Input()`.
+- Emitir eventos desde un hijo hacia el padre con `@Output()` y `EventEmitter`.
+- Comprender cuándo usar cada mecanismo de comunicación.
+
+> [!NOTE]
+> **Prerequisitos:** Debes tener creados y funcionando los componentes de Planify (sección 5) y haber practicado con Event Binding (sección 8) y Property Binding (sección 10).
 
 ## 11.1. Comunicación entre componentes: padre a hijo.
 
@@ -879,7 +1532,7 @@ Para pasar datos de un componente padre a un componente hijo se usa el decorador
 
 En el componente hijo NavBar tendremos la siguiente propiedad:
 
-```tsx
+```ts
 //navbar.component.ts
  @Input()
   listaOpciones:string[]=[];
@@ -894,7 +1547,7 @@ Para poder pasarle desde el componente padre el listado de opciones tendremos qu
 
 Mediante property binding estamos mapeando la propiedad listaOpciones del hijo con la propiedad opciones del padre. Si nos fijamos en la clase padre, esta deberá contar con una propiedad llamada opciones.
 
-```tsx
+```ts
 //app.component.ts
 export class AppComponent {
   opciones=["Inicio","Perfil","Acerca de"]
@@ -925,7 +1578,7 @@ Siguiendo con el ejemplo anterior, supongamos que queremos enviarle al component
 
 En la clase del componente hijo tendremos lo siguiente:
 
-```tsx
+```ts
 //navbar.component.ts
 export class NavbarComponent {
 
@@ -958,7 +1611,7 @@ Una vez que se ha emitido el evento al componente padre es necesario capturarlo 
 
 En la clase padre se ha implementado la lógica del método anterior:
 
-```tsx
+```ts
 // app.component.ts
 export class AppComponent {
   opciones=["Inicio","Perfil","Acerca de"];
@@ -978,27 +1631,139 @@ Por último, para poder visualizar la opción seleccionada, se ha modificado la 
 ```
 
 
-## RETO: Comunicación entre componentes.
+## 11.3. Sintaxis moderna: `input()` y `output()` (Angular 17.1+)
 
-Para darle un aspecto más profesional a nuestra aplicación se ha decidido cambiar la tabla usada para listar las diferentes tareas del usuario por tarjetas. Para ello, vamos se deberá modificar el componente `task-resume` para que reciba una tarea como dato de entrada pudiendo así mostrar toda su información en la tarjeta.
+Angular 17.1 introdujo las funciones `input()` y `output()` como alternativa más concisa a los decoradores `@Input()` y `@Output()`. Ambos enfoques son válidos en Angular 19, pero la nueva sintaxis es la recomendada en proyectos modernos.
 
-Para poder visualizar las tarjetas de cada tarea, será necesario modificar el componente `task-list` para que inyecte en su HTML el componente `<app-task-list></app-task-list>` para cada una de las tareas.
+```ts
+import { Component, input, output } from '@angular/core';
+import { Task } from '../models/task.model';
 
-Por último, será necesario implementar la lógica de las acciones relacionadas con la tarea (borrar,subir prioridad, bajar prioridad, cambiar estado). Para ello, será necesario comunicarse con el componente padre e indicarle a este la modificación que se desea realizar sobre la tarea en cuestión, ya que es el encargado de gestionar el listado de tareas.
+@Component({ ... })
+export class TaskResumeComponent {
 
-A continuación se muestra cómo se deberán organizar los diferentes componentes:
+  // Equivale a @Input() task!: Task;
+  task = input.required<Task>();
+
+  // Equivale a @Output() onDelete = new EventEmitter<Task>();
+  onDelete = output<Task>();
+  onIncreasePriority = output<Task>();
+}
+```
+
+En la plantilla del padre el uso es idéntico:
+
+```html
+<app-task-resume
+  [task]="tarea"
+  (onDelete)="eliminarTarea($event)">
+</app-task-resume>
+```
+
+Para acceder al valor de un `input()` en el controlador se llama como función (es un Signal):
+
+```ts
+// Dentro del controlador hijo
+ngOnInit() {
+  console.log(this.task()); // ← se llama como signal
+}
+```
+
+> [!NOTE]
+> `input.required<T>()` es el equivalente a `@Input({ required: true })`. Si el padre no pasa el valor, Angular lanza un error en compilación.
+
+## 11.4. Two-way binding con `model()` (Angular 17.1+)
+
+`model()` simplifica el patrón de two-way binding entre componentes. Elimina la necesidad de declarar un `@Input()` y un `@Output()` con el sufijo `Change` manualmente.
+
+```ts
+import { Component, model } from '@angular/core';
+
+@Component({ ... })
+export class TaskFormComponent {
+
+  // Equivale a @Input() description + @Output() descriptionChange
+  description = model('');
+}
+```
+
+En la plantilla del padre se puede usar la sintaxis banana-in-a-box:
+
+```html
+<app-task-form [(description)]="tareaDescripcion"></app-task-form>
+```
+
+Y dentro del componente hijo, se actualiza con `.set()`:
+
+```ts
+onInput(event: Event) {
+  const value = (event.target as HTMLInputElement).value;
+  this.description.set(value);
+}
+```
+
+> [!TIP]
+> Usa `model()` cuando el componente hijo necesita notificar al padre de cambios en un dato concreto (típico en campos de formulario reutilizables). Para eventos más complejos (borrar, guardar) sigue usando `output()`.
+
+---
+
+## RETO 11.1: Comunicación entre componentes en Planify
+
+**Dificultad:** Alta
+
+### Objetivo
+Sustituir la tabla de tareas por un sistema de tarjetas usando comunicación entre `TaskListComponent` (padre) y `TaskResumeComponent` (hijo) mediante `@Input()` y `@Output()`.
+
+### Conocimientos previos necesarios
+- `@Input()` para pasar datos de padre a hijo (sección 11.1)
+- `@Output()` y `EventEmitter` para comunicar eventos del hijo al padre (sección 11.2)
+
+### Pasos sugeridos
+1. En `TaskResumeComponent`, declara un `@Input() task: Task` para recibir la tarea del padre.
+2. En la plantilla de `TaskResumeComponent`, diseña una tarjeta Bootstrap (`card`) que muestre el título, descripción, prioridad, estado y fecha de expiración de la tarea.
+3. Declara en `TaskResumeComponent` los siguientes `@Output()`: `onDelete`, `onIncreasePriority`, `onDecreasePriority`, `onChangeStatus`, todos de tipo `EventEmitter<Task>`.
+4. Enlaza cada botón o icono de la tarjeta al `EventEmitter` correspondiente.
+5. En `TaskListComponent`, usa `@for` para renderizar un `<app-task-resume>` por cada tarea, pasando la tarea con `[task]` y capturando los eventos con `(onDelete)`, `(onIncreasePriority)`, etc.
+6. Implementa en el controlador de `TaskListComponent` los métodos que gestionan cada acción sobre el array de tareas.
+
+La estructura de componentes debe quedar así:
 
 ![Task List Structure](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/tasklist-structure.png)
 
-**Requisitos funcionales:**
+### Resultado esperado
+La lista de tareas se muestra como tarjetas individuales. Las acciones realizadas en cada tarjeta (borrar, cambiar prioridad, cambiar estado) se propagan al padre y actualizan la lista correctamente.
 
-- Componente TaskListComponente:
-    - Debe tener un listado de tareas en en controlador.
-    - Debe mostrar en la plantilla un componente hijo TaskResume por cada una de las tareas del arreglo.
-    - Debe implementar los mecanismos de comunicación necesarios para actualizar la lista de Tareas cuando se realice alguna acción en el componente hijo TaskResume.
-- Componente TaskResume:
-    - Debe implementar los mecanismos de comunicación necesarios para que reciba un objeto tarea del componente padre y muestre la información de dicho objeto en la plantilla.
-    - Debe implementar los mecanismos de comunicación necesarios para informar al componente padre de los eventos que se desea realizar en una tarea concreta.
+### Ampliación (opcional)
+Añade una animación CSS sencilla que haga que la tarjeta se desvanezca al ser eliminada antes de desaparecer de la lista.
+
+---
+
+## RETO 11.2: Modal de confirmación al borrar una tarea
+
+**Dificultad:** Alta
+
+### Objetivo
+Evitar borrados accidentales mostrando un modal de confirmación de Bootstrap antes de eliminar una tarea. El modal se gestiona mediante comunicación entre componentes.
+
+### Conocimientos previos necesarios
+- `@Input()` y `@Output()` (sección 11.1 y 11.2)
+- Componentes Bootstrap: modal
+- Event Binding (sección 8)
+
+### Pasos sugeridos
+1. Crea un componente `confirm-modal` con dos `@Input()`: `mensaje: string` y `visible: boolean`.
+2. Añade dos `@Output()`: `confirmado` y `cancelado`, ambos de tipo `EventEmitter<void>`.
+3. En la plantilla del modal usa `[class.show]` y `[style.display]` para mostrarlo u ocultarlo según `visible`.
+4. En `TaskResume`, al hacer clic en el icono de borrar, en lugar de borrar directamente, emite un evento al padre con la tarea a eliminar y activa la visibilidad del modal.
+5. En `TaskList`, gestiona los eventos `confirmado` (borra la tarea) y `cancelado` (cierra el modal sin hacer nada).
+
+### Resultado esperado
+Al hacer clic en el icono de borrar de una tarea, aparece un modal con el mensaje "¿Seguro que quieres borrar esta tarea?" y dos botones: Confirmar y Cancelar. Solo si el usuario confirma, la tarea se elimina.
+
+### Ampliación (opcional)
+Reutiliza el componente `confirm-modal` en cualquier otra acción destructiva del proyecto (por ejemplo, al cerrar sesión).
+
+---
 
 # 12. Routing.
 
@@ -1036,7 +1801,7 @@ Fuente: [https://www.ganatan.com/tutorials/routing-with-angular](https://www.gan
     
     Lo primero que vamos a realizar será definir las diferentes rutas que tendrá nuestra aplicación y los componentes asociados a dichas rutas:
     
-    ```tsx
+    ```ts
     //app.routes.ts
 
     export const routes: Routes = [
@@ -1056,19 +1821,25 @@ Fuente: [https://www.ganatan.com/tutorials/routing-with-angular](https://www.gan
     Para que el componente sea compatible con el Routing es necesario importar las siguientes clases dentro del decorador `@componente` . Esta configuración será necesaria realizarla en todos los componentes que vayan a inyectar algún otro componente hijo mediante routing. En nuestro caso solo realizaremos dicha configuración en el componente app.componente ya que será aquí donde se cargarán los diferentes componentes según la ruta seleccionada.
     
 
-```tsx
+```ts
 //app.component.ts
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, **RouterOutlet, RouterLink**],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
 }
 ```
+
+> [!NOTE]
+> `RouterLinkActive` permite añadir clases CSS automáticamente al enlace que coincide con la ruta activa. Es especialmente útil en la barra de navegación para resaltar la opción del menú seleccionada:
+> ```html
+> <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+> ```
 
 1. **Configuración de la plantilla app.component.html**
 
@@ -1085,30 +1856,41 @@ Para que un hipervínculo use una ruta configurada en el routing de nuestra apli
 
 Es importante que dicha plantilla cuente con la etiqueta `<router-outlet />` ya que será aquí dónde se inyecten los componentes asociados a la ruta en la que haga clic el usuario, por ejemplo, el componente `/home` o `/profile`, en el caso anterior.
 
-## RETO: Configuración rutas simples de Planify
-El objetivo de este reto es realizar la configuración de las diferentes rutas simples de la aplicación Planify. Concretamente, se deberán configurar las siguientes rutas en el archivo app.routes.ts:
+---
 
-- /home -> HomeComponent
-- /tasks -> TasksComponent
-- /dashboard -> DashboardComponent
-- /login -> LoginComponent
-- /singin -> SinginComponent
-- /new -> TaskFormComponent
+## RETO 12.1: Configuración rutas simples de Planify
 
+**Dificultad:** Media
 
-Realiza las configuraciones necesarias para que cuando se haga clic en algunas opciones del menu se muestre el componente asociado a cada ruta en el componente principal `app.component`.
+### Objetivo
+Configurar las rutas simples de Planify en `app.routes.ts` y enlazar las opciones del menú y los botones de la aplicación a sus rutas correspondientes.
 
-Además, también será necesario realizar la configuración de los siguientes botones mostrados en las siguientes componentes:
+### Conocimientos previos necesarios
+- Configuración de rutas simples (sección 12.1)
+- `routerLink` y `<router-outlet>` en plantillas
 
-- Componente Tasklist:
-  - Botón `Crear tarea`: redirección a `/new`
-- Componente Stats:
-  - Botón `Nueva tarea`: redirección a `/new`
-- Componente Taskform:
-  - Botón `Cancelar`: redirección a `/tasks`
-- Componente Home:
-  - Botón `Comenzar`: redireccion a `/tasks`
-  - Botón `Iniciar sesión`: redirección a `/login`
+### Pasos sugeridos
+1. Define las siguientes rutas en `app.routes.ts`:
+   - `/home` → `HomeComponent`
+   - `/tasks` → `TaskListComponent`
+   - `/dashboard` → `DashboardComponent`
+   - `/login` → `LoginComponent`
+   - `/signin` → `SigninComponent`
+   - `/new` → `TaskFormComponent`
+2. Añade `<router-outlet />` en `app.component.html` entre el navbar y el footer.
+3. Enlaza cada opción del menú del `NavbarComponent` a su ruta usando `routerLink`.
+4. Configura los siguientes botones para que naveguen a su ruta:
+   - `TaskListComponent` → botón "Crear tarea": `/new`
+   - `StatsComponent` → botón "Nueva tarea": `/new`
+   - `TaskFormComponent` → botón "Cancelar": `/tasks`
+   - `HomeComponent` → botón "Comenzar": `/tasks` · botón "Iniciar sesión": `/login`
+5. Añade una redirección por defecto: la ruta vacía `''` debe redirigir a `/home`.
+
+### Resultado esperado
+Al hacer clic en las opciones del menú y los botones de la aplicación, el componente correspondiente se carga en el `<router-outlet>` sin recargar la página.
+
+### Ampliación (opcional)
+Usa la directiva `routerLinkActive="active"` en el navbar para resaltar automáticamente el enlace de la ruta activa.
 
 ## 12.2. Configuración de rutas con parámetros.
 
@@ -1120,7 +1902,7 @@ Para lograr esto, será necesario modificar el componente asociado a la ruta /ta
 
 1. **Modificación del archivo app.routes.ts**
 
-```tsx
+```ts
 //app.routes.ts
 export const routes: Routes = [
 {path: "task/:id", component: TaskComponent}
@@ -1133,9 +1915,12 @@ Si necesitásemos pasarle a una ruta más de un parámetro es tan sencillo como 
 
 1. **Acceso al parámetro desde el controlador:**
 
+> [!WARNING]
+> Los parámetros de ruta siempre se reciben como `string`, aunque sean números. Recuerda convertirlos con `Number()` o `parseInt()` antes de usarlos como identificadores numéricos.
+
 Para que nuestro controlador pueda acceder al parámetro indicado en la ruta, debemos modificar nuestro constructor para que reciba un objeto `ActivatedRoute` quedando de la siguiente forma:
 
-```tsx
+```ts
 export class TaskformComponent implements OnInit{
 
   constructor(private route: ActivatedRoute) {}
@@ -1153,12 +1938,32 @@ Mediante el código anterior hemos obtenido una ruta con la que operaremos usand
 
 Dentro de ngOnInit() nos estamos suscribiendo a los parámetros de nuestra ruta, lo que nos permitirá reaccionar a cambios dinámicos si la ruta cambia sin necesidad de recargar la página.
 
-## RETO: Configuración rutas con parametros de Planify
-El objetivo de este reto es realizar la configuración de las diferentes rutas con parámetros de la aplicación Planify. Concretamente, se deberán configurar las siguientes rutas en el archivo app.routes.ts:
+---
 
-- /edit/:id -> TaskFormComponent
+## RETO 12.2: Configuración rutas con parámetros de Planify
 
-Realiza las configuraciones necesarias para que cuando se haga clic en el botón `Editar` de una tarea se acceda al component TaskformComponent y se le pase como parámetro el identificador de la tarea que se desea editar. Muestra en una etiqueta HTML del componente `task-form` el identificador pasado como parámetro en la URL.
+**Dificultad:** Media
+
+### Objetivo
+Configurar la ruta de edición de tareas en Planify usando parámetros de ruta, y capturar el identificador de la tarea desde el controlador de `TaskFormComponent`.
+
+### Conocimientos previos necesarios
+- Rutas simples en Angular (sección 12.1)
+- Configuración de rutas con parámetros (sección 12.2)
+- `ActivatedRoute` y `paramMap`
+
+### Pasos sugeridos
+1. Añade la ruta `/edit/:id` → `TaskFormComponent` en `app.routes.ts`.
+2. En el controlador de `TaskFormComponent`, inyecta `ActivatedRoute` en el constructor.
+3. En `ngOnInit`, suscríbete a `this.route.paramMap` y extrae el parámetro `id`.
+4. Muestra el identificador recibido en la plantilla dentro de un `<p>` o `<h2>`.
+5. En `TaskResumeComponent`, enlaza el botón de editar para que navegue a `/edit/[task.id]` usando `routerLink`.
+
+### Resultado esperado
+Al hacer clic en el botón de editar de una tarea, la aplicación navega a `/edit/[id]` y el componente `TaskFormComponent` muestra el identificador de la tarea recibido por parámetro.
+
+### Ampliación (opcional)
+Usa el parámetro `id` para buscar la tarea en el array y mostrar todos sus datos en el formulario de edición, preparando el terreno para el reto de formularios reactivos (sección 15).
 
 ## 12.3. Rutas anidadas.
 
@@ -1170,7 +1975,7 @@ Para llevar a cabo esto es necesario realizar la siguiente configuración:
 
 1. **Configuración del archivo app.routes.ts:**
 
-```tsx
+```ts
 **#app.routes.ts**
 export const routes: Routes = [
   {
@@ -1196,13 +2001,13 @@ A la ruta del componente padre le hemos añadido dos rutas anidadas empleando la
 
 Será necesario importar en el decorador de nuestro componente los módulos de routing, tal y como hemos explicado en el ejemplo anterior:
 
-```tsx
+```ts
   imports: [CommonModule, RouterOutlet, RouterLink],
 ```
 
 1. **Configuración de la plantilla del componente DashboardComponent:**
 
-```tsx
+```ts
 <!-- dashboard.component.html -->
 <h1>Dashboard</h1>
 <nav>
@@ -1214,16 +2019,37 @@ Será necesario importar en el decorador de nuestro componente los módulos de r
 <router-outlet></router-outlet>
 ```
 
-## RETO: Configuración rutas anidadas en Planify.
+---
 
-El objetivo de este reto es configurar dos rutas anidadas a la ruta '/dashboard' para que en el componente asociado a esta ruta, `DashboardComponent`, se muestre uno de los siguientes componentes hijos:
-- Ruta `/dashboard/profile`: Se debe mostrar el componente hijo `ProfileComponent`
-- Ruta `/dashboard/stats`: Se debe mostrar el componente hijo `StatsComponent`
+## RETO 12.3: Configuración rutas anidadas en Planify
 
-El resultado debe ser el siguiente:
+**Dificultad:** Media
+
+### Objetivo
+Configurar rutas anidadas dentro de `/dashboard` para que `DashboardComponent` muestre dinámicamente `ProfileComponent` o `StatsComponent` según la subruta activa.
+
+### Conocimientos previos necesarios
+- Rutas simples y con parámetros (sección 12.1 y 12.2)
+- Rutas anidadas con `children` (sección 12.3)
+- `<router-outlet>` en componentes intermedios
+
+### Pasos sugeridos
+1. En `app.routes.ts`, añade la ruta `/dashboard` con un array `children`:
+   - `/dashboard/profile` → `ProfileComponent`
+   - `/dashboard/stats` → `StatsComponent`
+2. Importa `RouterOutlet` y `RouterLink` en `DashboardComponent`.
+3. En la plantilla de `DashboardComponent`, añade dos enlaces de navegación (`routerLink="profile"` y `routerLink="stats"`) y el `<router-outlet>` donde se cargarán los hijos.
+4. Verifica que al navegar a `/dashboard/profile` se muestra `ProfileComponent` y al navegar a `/dashboard/stats` se muestra `StatsComponent`.
+
+### Resultado esperado
+Al hacer clic en los enlaces del dashboard, el componente hijo correspondiente se carga dentro del layout del dashboard sin recargar la página:
+
 ![reto-rutas-anidadas1](https://raw.githubusercontent.com/josearodriguezdaw/angular-tutorial/refs/heads/main/readme-images/reto-rutas-anidadas1.png)
 
 ![reto-rutas-anidadas2](https://raw.githubusercontent.com/josearodriguezdaw/angular-tutorial/refs/heads/main/readme-images/reto-rutas-anidadas2.png)
+
+### Ampliación (opcional)
+Añade una redirección por defecto dentro del array `children` para que `/dashboard` redirija automáticamente a `/dashboard/stats`.
 
 
 ## 12.4. Redirección desde el controlador.
@@ -1244,7 +2070,7 @@ export class LoginComponent {
 
 1. **Usar servicio Router:**
 
-```tsx
+```ts
 export class LoginComponent {
 
   constructor(private routerService:Router){}
@@ -1259,23 +2085,46 @@ export class LoginComponent {
 
 En el ejemplo anterior se realiza una redirección sin parámetros, pero también podría ser necesario redireccionar a una ruta usando algún parámetro. Para ello, debemos usar el servicio Router de la siguiente forma:
 
-```tsx
+```ts
 this.router.navigate(['/taskform', taskId]);
 ```
 
-## RETO: Redirección desde el controlador.
+---
 
-El objetivo de este reto consiste en realizar una redirección a una ruta desde el controlador. En Planify existen varios botones que al ser pulsados primeramente realizarán una acción y posteriormente si todo es correcto realizará una redirección a una ruta de la aplicación. Algunos de estos botones son:
+## RETO 12.4: Redirección desde el controlador en Planify
 
-- Componente Login:
-  - Botón `Entrar`: tras ser pulsado y comprobar que el usuario y la contraseña es correcto redirigirá a la ruta `/tasks`.
-- Componente Singin:
-  - Botón `Registrarse`: tras verificar que los datos introducidos en el formulario son correctos redirigirá a la ruta `/tasks`.
+**Dificultad:** Media
 
-Implementa en el controlador de cada uno de los siguientes componentes un método y asocialo a cada botón para que realice la redirección cuando el usuario haga clic en alguno de ellos.
+### Objetivo
+Implementar redirecciones programáticas desde el controlador en los componentes `LoginComponent` y `SigninComponent`, simulando el flujo de autenticación de Planify.
+
+### Conocimientos previos necesarios
+- Inyección de dependencias (sección 13.2)
+- Redirección con el servicio `Router` (sección 12.4)
+
+### Pasos sugeridos
+1. En `LoginComponent`, inyecta el servicio `Router` en el constructor.
+2. Implementa el método `onLogin()` y enlázalo al botón "Entrar" con `(click)`.
+3. Dentro de `onLogin()`, simula una validación de credenciales hardcodeadas. Si son correctas, redirige a `/tasks` con `this.router.navigate(['/tasks'])`. Si no, muestra un mensaje de error en la plantilla.
+4. En `SigninComponent`, repite el proceso: implementa `onSignin()` y, tras simular el registro, redirige a `/tasks`.
+5. Verifica que la redirección funciona navegando manualmente al componente y pulsando el botón.
+
+### Resultado esperado
+Al pulsar "Entrar" en el login con las credenciales correctas, la aplicación navega automáticamente a `/tasks`. Al pulsar "Registrarse" en el registro, también navega a `/tasks`.
+
+### Ampliación (opcional)
+Guarda el email del usuario en una variable del servicio `AuthService` tras el login y muéstralo en el navbar como texto de bienvenida.
 
 
 # 13. Servicios.
+
+**En esta sección aprenderás a:**
+- Crear servicios en Angular con `ng generate service`.
+- Separar la lógica de negocio de los componentes.
+- Inyectar un servicio en varios componentes mediante inyección de dependencias.
+
+> [!NOTE]
+> **Prerequisitos:** Asegúrate de tener el modelo `Task` creado (sección 6) y los componentes `TaskList` y `TaskForm` funcionando (secciones 5–10).
 
 Un servicio es una clase en la que se implementarán todas la lógica de negocio de nuestra aplicación así como el acceso y envío de datos de una API. De esta forma los servicios nos permitirán compartir datos, lógica de negocio o funcionalidades entre diferentes componentes que se encuentren relacionados.
 
@@ -1296,11 +2145,35 @@ Para generar un nuevo servicio usaremos Angular CLI, ejecutando el siguiente com
 ng generate service services/task
 ```
 
-## **13.2. Implementar la lógica del servicio.**
+## **13.2. El decorador `@Injectable` e inyección de dependencias.**
+
+El decorador `@Injectable` marca una clase como disponible para ser inyectada como dependencia en otros componentes o servicios. La propiedad `providedIn: 'root'` indica que Angular crea **una única instancia** del servicio para toda la aplicación (patrón Singleton).
+
+> [!NOTE]
+> Si conoces Spring (Java), el comportamiento es equivalente al de un bean anotado con `@Service` y `@Autowired`. Angular se encarga de crear el servicio y pasárselo a quien lo solicite — tú no lo instancias con `new`.
+
+```ts
+@Injectable({
+  providedIn: 'root'  // Una sola instancia compartida por toda la app
+})
+export class TaskService { ... }
+```
+
+Para usar el servicio en un componente, decláralo como parámetro del constructor o inyéctalo con `inject()`:
+
+```ts
+// Opción 1: mediante constructor (estilo clásico)
+constructor(private taskService: TaskService) {}
+
+// Opción 2: mediante inject() (estilo moderno, Angular 14+)
+taskService = inject(TaskService);
+```
+
+## **13.2.1. Implementar la lógica del servicio.**
 
 Dentro de nuestro servicio podemos añadir diferentes funciones para gestionar toda la lógica relacionada con la gestión de tareas de nuestra aplicación:
 
-```tsx
+```ts
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -1323,7 +2196,7 @@ export class TaskService {
 
 Una vez implementado el servicio este ya puede ser usado desde cualquier componente. Para ello, lo primero que debemos hacer es inyectar dicho servicio en el la clase del componente donde queremos usarlo. A continuación se muestra un ejemplo de cómo se inyectaría este servicio en el componente TaskList:
 
-```tsx
+```ts
 export class TaskListComponent implements OnInit {
   tasks: string[] = [];
 
@@ -1337,10 +2210,490 @@ export class TaskListComponent implements OnInit {
 
 Como se ha podido observar, para inyectar un servicio lo que hemos realizado ha sido pasárselo como parámetro en el constructor de nuestro componente.
 
-## RETO: Implementación del servicio TaskService.
-El objetivo de este reto consiste en extraer toda la lógica de negocio implementada en los controladores de los componentes Tasklist, Taskresume a un servicio llamado Task y ubicado en `/src/app/services` .
+## 13.4. La función `inject()`: patrón moderno de inyección de dependencias.
 
-# 14. Formularios basados en plantillas.
+Angular 14+ introdujo la función `inject()` como alternativa al constructor para inyectar dependencias. En Angular 19 es el patrón preferido porque produce código más conciso y facilita la composición de lógica reutilizable.
+
+```ts
+import { Component, inject, OnInit } from '@angular/core';
+import { TaskService } from '../services/task.service';
+import { Router } from '@angular/router';
+
+@Component({ ... })
+export class TaskListComponent implements OnInit {
+
+  // Patrón moderno con inject()
+  private taskService = inject(TaskService);
+  private router = inject(Router);
+
+  ngOnInit() {
+    console.log(this.taskService.getTasks());
+  }
+}
+```
+
+Comparado con el patrón tradicional de constructor:
+
+```ts
+// Patrón tradicional — sigue siendo válido
+export class TaskListComponent {
+  constructor(
+    private taskService: TaskService,
+    private router: Router
+  ) {}
+}
+```
+
+Ventajas de `inject()`:
+- Código más limpio cuando se inyectan varios servicios
+- Permite extraer lógica de inyección a funciones reutilizables fuera de clases
+- Es la base de los **functional guards** y **functional interceptors** de Angular moderno
+
+> [!WARNING]
+> `inject()` solo puede llamarse en un **contexto de inyección activo**: al definir propiedades de clase o dentro del constructor. No funciona dentro de métodos como `ngOnInit()` o `ngOnChanges()`.
+
+---
+
+## RETO 13.1: Implementación del servicio TaskService
+
+**Dificultad:** Alta
+
+### Objetivo
+Extraer toda la lógica de gestión de tareas a un servicio centralizado `TaskService`, de forma que los componentes `TaskList` y `TaskResume` dejen de manejar datos directamente y los deleguen al servicio.
+
+### Conocimientos previos necesarios
+- Creación de componentes (sección 5)
+- Directivas estructurales y listados (sección 6)
+- Creación de servicios con `@Injectable` (sección 13.1–13.2)
+
+### Pasos sugeridos
+1. Genera el servicio con `ng generate service services/task`.
+2. Mueve el array `tareas` del componente `TaskList` al servicio `TaskService`.
+3. Implementa en el servicio los métodos: `getTasks()`, `addTask(task)`, `deleteTask(id)`, `updatePriority(id, direction)`, `updateStatus(id)`.
+4. Inyecta `TaskService` en el componente `TaskList` y reemplaza las referencias directas al array por llamadas al servicio.
+5. Repite el proceso para `TaskResume`.
+
+### Resultado esperado
+Los componentes `TaskList` y `TaskResume` ya no declaran ni modifican el array de tareas directamente. Toda la lógica de datos reside en `TaskService`. La interfaz de usuario debe funcionar igual que antes.
+
+### Ampliación (opcional)
+Inyecta el mismo `TaskService` en el componente `TaskResume` y verifica que los cambios realizados desde `TaskList` (añadir, borrar) se reflejan automáticamente en `TaskResume`.
+
+---
+
+# 14. Signals.
+
+**En esta sección aprenderás a:**
+- Entender qué son los Signals y por qué Angular los introdujo.
+- Crear y actualizar estado reactivo con `signal()`.
+- Derivar valores calculados con `computed()`.
+- Reaccionar a cambios con `effect()`.
+
+> [!NOTE]
+> Los Signals se introdujeron de forma estable en Angular 17 y son el modelo de reactividad recomendado en Angular 19. Son más eficientes que la detección de cambios clásica y su sintaxis es más explícita y predecible.
+
+## 14.1. ¿Qué es un Signal?
+
+Un **Signal** es un contenedor de un valor que notifica automáticamente a Angular cuando ese valor cambia, actualizando únicamente las partes de la vista que dependen de él.
+
+La diferencia con una propiedad normal es que Angular no necesita revisar toda la aplicación para detectar el cambio — el Signal le avisa directamente.
+
+```ts
+// Propiedad normal (Angular tiene que "adivinar" cuándo cambió)
+contador: number = 0;
+
+// Signal (Angular sabe exactamente cuándo y dónde cambió)
+contador = signal(0);
+```
+
+Para **leer** el valor de un signal, se invoca como una función:
+
+```html
+<!-- En la plantilla -->
+<p>{{ contador() }}</p>
+```
+
+```ts
+// En el controlador
+console.log(this.contador()); // 0
+```
+
+## 14.2. Crear y modificar Signals.
+
+```ts
+import { signal } from '@angular/core';
+
+export class ContadorComponent {
+  // Crear un signal con valor inicial
+  contador = signal(0);
+
+  incrementar() {
+    // set() reemplaza el valor completamente
+    this.contador.set(this.contador() + 1);
+  }
+
+  incrementarConUpdate() {
+    // update() recibe el valor anterior y devuelve el nuevo
+    this.contador.update(valor => valor + 1);
+  }
+
+  reiniciar() {
+    this.contador.set(0);
+  }
+}
+```
+
+```html
+<p>Contador: {{ contador() }}</p>
+<button (click)="incrementar()">+1</button>
+<button (click)="reiniciar()">Reiniciar</button>
+```
+
+> [!TIP]
+> Usa `update()` cuando el nuevo valor depende del anterior (como en un contador). Usa `set()` cuando el nuevo valor es independiente (como al limpiar un formulario).
+
+## 14.3. `computed()`: valores calculados.
+
+`computed()` crea un Signal cuyo valor se calcula automáticamente a partir de otros Signals. Se recalcula solo cuando alguno de sus Signals dependientes cambia.
+
+```ts
+import { signal, computed } from '@angular/core';
+
+export class TasksComponent {
+  tasks = signal<Task[]>([]);
+
+  // Se recalcula automáticamente cuando 'tasks' cambia
+  totalTasks = computed(() => this.tasks().length);
+
+  completedTasks = computed(() =>
+    this.tasks().filter(t => t.status === 'completed').length
+  );
+
+  pendingTasks = computed(() =>
+    this.tasks().filter(t => t.status === 'pending').length
+  );
+}
+```
+
+```html
+<p>Total: {{ totalTasks() }}</p>
+<p>Completed: {{ completedTasks() }}</p>
+<p>Pending: {{ pendingTasks() }}</p>
+```
+
+> [!IMPORTANT]
+> Un `computed()` es de **solo lectura** — no puedes llamar a `.set()` ni `.update()` sobre él. Su valor solo cambia cuando cambian los signals de los que depende.
+
+## 14.4. `effect()`: reaccionar a cambios.
+
+`effect()` ejecuta una función cada vez que alguno de los Signals que usa dentro cambia. Es útil para efectos secundarios como guardar en `localStorage`, hacer logs, o sincronizar datos.
+
+```ts
+import { signal, effect } from '@angular/core';
+
+export class TareasComponent {
+  filtro = signal('todas');
+
+  constructor() {
+    // Se ejecuta cada vez que 'filtro' cambia
+    effect(() => {
+      console.log('Filtro cambiado a:', this.filtro());
+    });
+  }
+}
+```
+
+> [!WARNING]
+> No modifiques Signals dentro de un `effect()` — puede provocar bucles infinitos. Los `effect()` deben usarse solo para efectos secundarios (logs, localStorage, llamadas a APIs externas).
+
+> [!IMPORTANT]
+> `effect()` **debe crearse dentro del constructor** o como inicializador de una propiedad de clase, nunca dentro de `ngOnInit()`. Angular requiere un contexto de inyección activo para registrar el effect, y ese contexto solo existe durante la construcción del componente. Llamarlo fuera del constructor lanzará un error en tiempo de ejecución.
+>
+> ```ts
+> // ✅ Correcto: dentro del constructor
+> constructor() {
+>   effect(() => console.log(this.filtro()));
+> }
+>
+> // ❌ Incorrecto: dentro de ngOnInit()
+> ngOnInit() {
+>   effect(() => console.log(this.filtro())); // Error en runtime
+> }
+> ```
+
+## 14.5. Signals en servicios.
+
+Los Signals son especialmente potentes en servicios, porque permiten compartir estado reactivo entre componentes sin necesidad de Subjects de RxJS:
+
+```ts
+@Injectable({ providedIn: 'root' })
+export class TaskService {
+  private _tareas = signal<Task[]>([]);
+
+  // Exponemos el signal como solo lectura para los componentes
+  tareas = this._tareas.asReadonly();
+
+  totalTareas = computed(() => this._tareas().length);
+
+  addTask(tarea: Task) {
+    this._tareas.update(lista => [...lista, tarea]);
+  }
+
+  deleteTask(id: string) {
+    this._tareas.update(lista => lista.filter(t => t.id !== id));
+  }
+}
+```
+
+En el componente que consume el servicio:
+
+```ts
+export class TaskListComponent {
+  taskService = inject(TaskService);
+  // No hace falta ngOnInit ni suscripción
+}
+```
+
+```html
+@for (tarea of taskService.tareas(); track tarea.id) {
+  <tr>...</tr>
+}
+<p>Total: {{ taskService.totalTareas() }}</p>
+```
+
+## 14.6. Optimización: `ChangeDetectionStrategy.OnPush`.
+
+Por defecto, Angular comprueba si debe re-renderizar un componente ante cualquier evento del navegador (click, petición HTTP, timer…). Esto funciona bien, pero en componentes con listas largas o árboles de componentes complejos puede ser ineficiente.
+
+`ChangeDetectionStrategy.OnPush` le indica a Angular que **solo re-renderice el componente** cuando:
+- Una de sus propiedades `@Input()` / `input()` cambia por referencia.
+- Un Signal del que depende cambia.
+- El componente emite un evento manualmente.
+
+```ts
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Task } from '../models/task.model';
+
+@Component({
+  selector: 'app-task-resume',
+  templateUrl: './task-resume.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush  // ← añadir esto
+})
+export class TaskResumeComponent {
+  task = input.required<Task>();
+}
+```
+
+> [!TIP]
+> `ChangeDetectionStrategy.OnPush` y Signals son la combinación ideal en Angular 19. Cuando el componente usa Signals (`signal()`, `computed()`), Angular detecta automáticamente los cambios sin necesidad de comprobaciones adicionales, lo que hace que `OnPush` sea prácticamente gratuito en rendimiento.
+
+> [!NOTE]
+> Si usas `@Input()` con `OnPush`, recuerda que Angular solo detecta cambios cuando la referencia del objeto cambia, no sus propiedades internas. Por eso los Signals encajan tan bien: cada `.set()` o `.update()` genera una nueva referencia y Angular lo detecta automáticamente.
+
+## 14.7. Caso práctico: Servicio de notificaciones (Toast).
+
+Una de las funcionalidades más comunes en aplicaciones web es mostrar mensajes de confirmación o error después de realizar una acción. Un **servicio de notificaciones Toast** es un ejemplo ideal de Signals en servicios: el servicio mantiene el estado de las notificaciones activas en un Signal y los componentes reaccionan automáticamente a sus cambios.
+
+```bash
+ng generate service services/toast
+ng generate component components/toast
+```
+
+El servicio mantiene un Signal con la lista de notificaciones activas:
+
+```ts
+// toast.service.ts
+export interface Toast {
+  mensaje: string;
+  tipo: 'success' | 'danger' | 'warning' | 'info';
+  id: number;
+}
+
+@Injectable({ providedIn: 'root' })
+export class ToastService {
+  private _toasts = signal<Toast[]>([]);
+  toasts = this._toasts.asReadonly();
+  private nextId = 0;
+
+  show(mensaje: string, tipo: Toast['tipo'] = 'info', duracion = 3000) {
+    const id = this.nextId++;
+    this._toasts.update(lista => [...lista, { mensaje, tipo, id }]);
+    setTimeout(() => this.dismiss(id), duracion);
+  }
+
+  dismiss(id: number) {
+    this._toasts.update(lista => lista.filter(t => t.id !== id));
+  }
+}
+```
+
+El componente `ToastComponent` se coloca en `app.component.html` (una sola vez) y muestra todos los toasts activos:
+
+```html
+<!-- toast.component.html -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast show align-items-center text-bg-{{ toast.tipo }} border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ toast.mensaje }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                (click)="toastService.dismiss(toast.id)"></button>
+      </div>
+    </div>
+  }
+</div>
+```
+
+Para mostrar una notificación desde cualquier servicio o componente basta con inyectar `ToastService` y llamar a `show()`:
+
+```ts
+// En TaskService, después de borrar una tarea:
+this.toastService.show('Tarea eliminada correctamente', 'success');
+
+// Después de un error:
+this.toastService.show('Error al guardar la tarea', 'danger');
+```
+
+---
+
+## RETO 14.1: Contador de tareas con Signals
+
+**Dificultad:** Media
+
+### Objetivo
+Añadir en el componente `TaskList` un resumen estadístico de tareas usando Signals y `computed()`, que se actualice automáticamente al añadir, borrar o cambiar el estado de una tarea.
+
+### Conocimientos previos necesarios
+- Servicios e inyección de dependencias (sección 12)
+- Signals: `signal()`, `computed()` (secciones 13.1–13.3)
+
+### Pasos sugeridos
+1. En `TaskService`, convierte el array `tasks` a un `signal<Task[]>([])`.
+2. Adapta los métodos `addTask`, `deleteTask`, `updateStatus` y `updatePriority` para usar `update()` en lugar de modificar el array directamente.
+3. Añade tres `computed()` en el servicio: `totalTasks`, `completedTasks` y `pendingTasks`.
+4. En `tasklist.component.html`, añade una fila de resumen encima de la tabla que muestre los tres valores.
+5. Verifica que el resumen se actualiza automáticamente al cambiar el status de una tarea o al borrarla.
+
+### Resultado esperado
+Encima de la tabla de tareas aparece un resumen con el total de tareas, cuántas están `completed` y cuántas están `pending`. Los valores se actualizan instantáneamente con cada acción del usuario.
+
+### Ampliación (opcional)
+Añade un `effect()` en el componente que guarde el listado de tareas en `localStorage` cada vez que cambie, y lo recupere al iniciar la aplicación.
+
+---
+
+---
+
+## RETO 14.2: Filtros y ordenación de tareas con Signals
+
+**Dificultad:** Alta
+
+### Objetivo
+Permitir al usuario filtrar y ordenar el listado de tareas en tiempo real usando Signals y `computed()`, sin modificar el array original en la base de datos.
+
+### Conocimientos previos necesarios
+- `signal()`, `computed()` (sección 14.1–14.3)
+- Two-way binding con `[(ngModel)]` (sección 9)
+- Property Binding (sección 10)
+
+### Pasos sugeridos
+1. En `TaskService`, añade dos signals: `filterStatus = signal<string>('all')` y `sortOrder = signal<'asc'|'desc'>('asc')`.
+2. Añade un `computed()` llamado `filteredTasks` que aplique el filtro y la ordenación sobre el signal `tasks`:
+   ```ts
+   filteredTasks = computed(() => {
+     let result = [...this.tasks()];
+     if (this.filterStatus() !== 'all') {
+       result = result.filter(t => t.status === this.filterStatus());
+     }
+     return result.sort((a, b) =>
+       this.sortOrder() === 'asc'
+         ? new Date(a.expirationDate).getTime() - new Date(b.expirationDate).getTime()
+         : new Date(b.expirationDate).getTime() - new Date(a.expirationDate).getTime()
+     );
+   });
+   ```
+3. En la plantilla de `TaskList`, añade un `<select>` con `[(ngModel)]` enlazado a `filterStatus` con las opciones: `all`, `pending`, `in-progress`, `completed`.
+
+> [!IMPORTANT]
+> El `<select>` con `[(ngModel)]` requiere importar `FormsModule` en el componente `TaskListComponent`. Sin esta importación Angular lanzará un error en tiempo de compilación.
+> ```ts
+> imports: [CommonModule, FormsModule, ...]
+> ```
+
+4. Añade un botón que alterne `sortOrder` entre `'asc'` y `'desc'`.
+5. Reemplaza `tasks()` por `filteredTasks()` en el `@for` de la plantilla.
+
+### Resultado esperado
+Al seleccionar un valor en el desplegable, la tabla se actualiza instantáneamente mostrando solo las tareas con ese status. Al hacer clic en el botón de ordenación, las tareas se reordenan por `expirationDate`.
+
+### Ampliación (opcional)
+Añade un segundo filtro por prioridad y combínalo con el filtro de estado (ambos activos al mismo tiempo).
+
+---
+
+---
+
+## RETO 14.3: Dashboard de estadísticas de Planify
+
+**Dificultad:** Alta
+
+### Objetivo
+Implementar el componente `StatsComponent` del dashboard mostrando estadísticas en tiempo real de las tareas del usuario usando `computed()`.
+
+### Conocimientos previos necesarios
+- `computed()` (sección 14.3)
+- Signals en servicios (sección 14.5)
+- Routing y rutas anidadas (sección 12.3)
+- Pipes: `number` (sección 7)
+
+### Pasos sugeridos
+1. En `TaskService`, añade los siguientes `computed()`:
+   - `totalTasks`: número total de tareas.
+   - `completedTasks`: tareas con `status === 'completed'`.
+   - `pendingTasks`: tareas con `status === 'pending'`.
+   - `inProgressTasks`: tareas con `status === 'in-progress'`.
+   - `completionPercentage`: `(completedTasks / totalTasks) * 100`, devuelve 0 si no hay tareas.
+   - `overdueTasks`: tareas cuya `expirationDate` es anterior a hoy y `status !== 'completed'`.
+2. En `StatsComponent`, inyecta `TaskService` y muestra las estadísticas usando Bootstrap cards.
+3. Añade una barra de progreso Bootstrap que refleje `completionPercentage()`.
+4. Muestra las tareas vencidas resaltadas en rojo con `ngClass`.
+
+### Resultado esperado
+El dashboard muestra tarjetas con: total de tareas, `completed`, `in-progress`, `pending` y vencidas. La barra de progreso avanza automáticamente conforme el usuario marca tareas como `completed`. Todos los valores se actualizan en tiempo real sin recargar la página.
+
+### Ampliación (opcional)
+Añade una tarjeta que muestre la tarea con `expirationDate` más próxima ("Next to expire") usando `computed()` con `.sort()` y `.find()`.
+
+---
+
+## RETO 14.4: Integrar notificaciones Toast en Planify
+
+**Dificultad:** Alta
+
+### Objetivo
+Añadir feedback visual al usuario mostrando un Toast tras cada acción relevante de la aplicación: crear, editar y borrar tareas, así como en los errores.
+
+### Conocimientos previos necesarios
+- Servicios e inyección de dependencias (sección 14.1–14.3)
+- Signals: `signal()`, `asReadonly()`, `update()` (sección 14.1–14.5)
+- Caso práctico Toast (sección 14.7)
+
+### Pasos sugeridos
+1. Genera `ToastService` y `ToastComponent` con los comandos indicados arriba.
+2. Implementa el servicio con un `signal<Toast[]>` y los métodos `show()` y `dismiss()`.
+3. Implementa la plantilla de `ToastComponent` usando `@for` sobre `toastService.toasts()`.
+4. Añade `<app-toast>` en `app.component.html`.
+5. Inyecta `ToastService` en `TaskService` y llama a `show()` tras cada operación exitosa y en los `.catch()` de errores.
+
+### Resultado esperado
+Al crear, editar o borrar una tarea, aparece un mensaje de confirmación en la esquina inferior derecha que desaparece automáticamente a los 3 segundos. Si ocurre un error de Firebase, se muestra un toast rojo con el mensaje de error.
+
+### Ampliación (opcional)
+Añade una animación de entrada/salida al toast usando las clases de Bootstrap `fade` y `show`, o mediante una transición CSS.
+
+---
+
+# 15. Formularios basados en plantillas.
 
 Los formularios basados en plantillas o Template-driven Forms son una manera declarativa de crear formularios HTML vinculados a los datos (data binding). Son declarativos porque la mayoría de la lógica del formulario se configura directamente en la plantilla HTML.
 
@@ -1352,7 +2705,7 @@ El objetivo de este tipo de formularios es crear un enlace bidireccional entre l
 
 Vamos a crear en el controlador un objeto usuario con tres propiedades:
 
-```tsx
+```ts
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -1390,11 +2743,46 @@ En la plantilla vamos un formulario con tres campos, dos de texto y uno numéric
 
 Si implementamos dicho código podemos observar cómo cuando cambiamos el valor de los inputs se actualiza el valor del controlador y se muestra por pantalla el valor actualizado.
 
-## RETO: Funcionalidades formulario inicio de sesión.
+---
 
-El objetivo del presente reto es implementar un formulario basado en plantillas en el componente `LoginComponente` para que los usuarios puedan iniciar sesión en la aplicación Planify. Tomando como referencia la plantilla proporcionada, realiza las modificaciones necesarias para capturar los valores introducidos en los campos del formulario de inicio de sesión. Verifica que el usuario y la contraseña son válidas y redirigue a la ruta `/tasks`.
+## RETO 15.1: Formulario de inicio de sesión
 
-# 15. Formularios reactivos.
+**Dificultad:** Media
+
+### Objetivo
+Implementar un formulario basado en plantillas en el componente `LoginComponent` que capture las credenciales del usuario y las valide antes de redirigir a la ruta `/tasks`.
+
+### Conocimientos previos necesarios
+- Two-Way Data Binding con `[(ngModel)]` (sección 9)
+- Formularios basados en plantillas con `FormsModule` (sección 14)
+
+### Pasos sugeridos
+1. Importa `FormsModule` en el controlador de `LoginComponent`.
+2. Declara en el controlador las propiedades `email: string = ''` y `password: string = ''`.
+3. Añade en la plantilla un `<form>` con dos campos `<input>` vinculados con `[(ngModel)]`: uno de tipo `email` y otro de tipo `password`.
+4. Añade un botón de tipo `submit` y enlaza el evento `(ngSubmit)` del formulario a un método `onLogin()`.
+5. En `onLogin()`, verifica que los campos no estén vacíos. Por ahora, usa credenciales hardcodeadas (p. ej. `admin@planify.com` / `1234`) para simular la validación.
+6. Si las credenciales son correctas, redirige al usuario a `/tasks` con `Router.navigate`.
+7. Si son incorrectas, muestra un mensaje de error en la vista.
+
+### Resultado esperado
+Al introducir las credenciales correctas y hacer clic en "Iniciar sesión", el usuario es redirigido a la ruta `/tasks`. Con credenciales incorrectas, se muestra un aviso de error.
+
+> [!NOTE]
+> En la sección 16 (Firebase) reemplazaremos la validación hardcodeada por autenticación real. Por ahora el objetivo es practicar la captura de datos del formulario.
+
+### Ampliación (opcional)
+Añade validación de formato de email en la plantilla usando el atributo `required` y `type="email"`, y muestra el botón deshabilitado si el formulario no es válido.
+
+# 16. Formularios reactivos.
+
+**En esta sección aprenderás a:**
+- Crear formularios con `FormGroup` y `FormControl` desde el controlador.
+- Añadir validaciones síncronas con `Validators` y asíncronas personalizadas.
+- Precargar datos en un formulario para edición.
+
+> [!NOTE]
+> **Prerequisitos:** Haber completado la sección 14 (formularios basados en plantillas). Los formularios reactivos son más complejos pero ofrecen mayor control sobre validaciones y estado del formulario.
 
 Los formularios reactivos o Reactive Forms nos permitirán crear formularios dinámicos y complejos utilizando el enfoque de la programación reactiva, la cual se basa en gestionar estos formularios desde el controlador donde se declarará el modelo del formulario como un grupo de controles. 
 
@@ -1451,7 +2839,7 @@ Nuestro componente deberá tener hasta el momento el siguiente aspecto:
 
 
 
-## 15.1 Configuración de la clase del componente.
+## 16.1 Configuración de la clase del componente.
 Una vez creado el formulario con HTML, lo siguiente que debemos hacer es crear un objeto en la clase del componente que será el encargado de representar al formulario y con el cual interactuaremos posteriormente. 
 
 Lo primero de todo es importar las siguientes clases en los `imports` de `@Component`: `CommonModule,FormsModule, ReactiveFormsModule`
@@ -1501,7 +2889,7 @@ Vamos a detenernos en analizar el código anterior y a explicar cada uno de los 
 }
 ```
 
-Algunas de las validaciones que nos proporciona la clase `Validatos` son:
+Algunas de las validaciones que nos proporciona la clase `Validators` son:
 
 - **`required`**: Campos obligatorios.
 - **`min` y `max`**: Validar rango numérico.
@@ -1512,7 +2900,7 @@ Algunas de las validaciones que nos proporciona la clase `Validatos` son:
 
 
 
-## 15.2. Configuración de la plantilla del componente.
+## 16.2. Configuración de la plantilla del componente.
 
 Una vez que hemos declarado e inicializado el objeto que va a representar a nuestro formulario en la clase del constructor es el momento de vincular dicho objeto con la planitlla usando `Property Binding` en las siguientes etiquetas HTML:
 
@@ -1574,15 +2962,15 @@ El código HTML resultante es el siguiente:
 </div>
 ```
 
-## 15.3. Validaciones personalizadas:
+## 16.3. Validaciones personalizadas:
 
 Como hemos estudiado en los apartados anteriores, podemos validar los campos de un formulario usando las validaciones proporcionadas por la clase `Validators` , pero además, también podemos realizar la implementación de validaciones personalizadas, cómo, por ejemplo, una validación para verificar que el DNI de un usuario cumple con el formato y letra correcta.
 
-### 15.3.1 Validaciones a un campo.
+### 16.3.1 Validaciones a un campo.
 
 Para poder implementar una nueva validación es necesario implementar una función que devuelva un objeto con errores o  con un `null` si la validación es exitosa. Dicha función la implementaremos en un archivo diferente llamada `signin.validator.ts` que ubicaremos en el contenedor `validations` dentro de `src/app`. La estructura que debe tener la función de validación es la siguiente
 
-```tsx
+```ts
 //signin.validator.ts
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
@@ -1599,7 +2987,7 @@ La función de validación anterior recibirá un parámetro `control` de tipo `A
 
 A continuación se muestra un ejemplo de una función para realizar la validación del campo `password` del formulario de registro. Con esta función se está comprobando si la contraseña contiene una letra mayúscula y un número:
 
-```tsx
+```ts
 //signin.validation.ts
 
 export function strongPasswordValidator(control: AbstractControl): ValidationErrors | null {
@@ -1623,7 +3011,7 @@ export function strongPasswordValidator(control: AbstractControl): ValidationErr
 
 Para poder usar dichas validaciones personalizadas en el controlador, tendremos que modificar la definición de nuestro FormGroup:
 
-```tsx
+```ts
 //signin.component.ts
   this.registerForm = formBuilder.group({
     'username': ['', [Validators.required,Validators.minLength(10)]],
@@ -1635,12 +3023,12 @@ Para poder usar dichas validaciones personalizadas en el controlador, tendremos 
   });
 ```
 
-### 15.3.2 Validaciones a un campo con parámetros.
+### 16.3.2 Validaciones a un campo con parámetros.
 En ocasiones es necesario pasarle datos a la función de validación personalizada para modificar su comportamiento. Por ejemplo, un longitud mínima o una lista de palabras prohibidas.
 
 Para ello, la función de validación tendrá una estructura un poco diferente al anterior caso:
 
-```tsx
+```ts
 //login.validator.ts
 export function restrictedWordsValidator(words: string[]): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
@@ -1652,7 +3040,7 @@ export function restrictedWordsValidator(words: string[]): ValidatorFn {
 
 Para usar esta validación será necesario llamarla de la siguiente forma en la clase del componente:
 
-```tsx
+```ts
 //signin.component.ts
   this.registerForm = formBuilder.group({
     'username': ['', [Validators.required,Validators.minLength(10),restrictedWordsValidator(['admin','superadmin'])]],
@@ -1665,10 +3053,10 @@ Para usar esta validación será necesario llamarla de la siguiente forma en la 
   );
 ```
 
-### 15.3.3 Validaciones a nivel de grupo.
+### 16.3.3 Validaciones a nivel de grupo.
 En el punto anterior hemos visto cómo aplicarle una validación personalizada a un campo concreto, pero, también puede darse el caso de querer aplicar una validación a dos campos al mismo tiempo, por ejemplo a dos campos llamados `password` y `confirmPassword`. Lo interesante sería aplicar una validación personalizada para validar que ambos campos contienen la misma contraseña. A continuación se muestra un ejemplo:
 
-```tsx
+```ts
 //signin.validator.ts
 export function matchPasswordValidator(control: AbstractControl): ValidationErrors | null {
     
@@ -1697,7 +3085,7 @@ export function matchPasswordValidator(control: AbstractControl): ValidationErro
 
 Añadimos la función de validación sobre el campo `confirmPassword`:
 
-```tsx
+```ts
 
   this.registerForm = formBuilder.group({
     'username': ['', [Validators.required,Validators.minLength(10),restrictedWordsValidator(['admin','superadmin'])]],
@@ -1710,7 +3098,7 @@ Añadimos la función de validación sobre el campo `confirmPassword`:
   );
 ```
 
-## 15.4. Visualización de validaciones con Bootstrap en la plantilla.
+## 16.4. Visualización de validaciones con Bootstrap en la plantilla.
 
 Una vez que hemos realizado las validaciones en el controlador, vamos a ver cómo configurar la plantilla de nuestro proyecto para que tenga un estilo visual parecido al de la siguiente imagen:
 
@@ -1740,7 +3128,14 @@ El problema que tiene lo realizado en el fragmento de código anterior es que en
  </div>
 ```
 
-- Será necesario implementar en nuestra plantilla toda la lógica para poder controlar qué mensaje de error se mostrará en cada momento. Para ello, usaremos la directiva *ngIf para mostrar un mensaje de error concreto:
+- Será necesario implementar en nuestra plantilla toda la lógica para poder controlar qué mensaje de error se mostrará en cada momento. Para ello, usaremos la directiva `*ngIf` para mostrar un mensaje de error concreto:
+
+> [!IMPORTANT]
+> La directiva `*ngIf` requiere importar `CommonModule` en el componente. Los componentes **standalone** (por defecto en Angular 19) no lo incluyen automáticamente. Añádelo al array `imports` del decorador:
+> ```ts
+> imports: [CommonModule, FormsModule, ReactiveFormsModule]
+> ```
+> Alternativamente, puedes usar la nueva sintaxis `@if` (Angular 17+) que no requiere ninguna importación adicional.
 
 ```html
 <div class="invalid-feedback">
@@ -1816,7 +3211,7 @@ El HTML de nuestro componente Signin quedará así:
 </div>
 ```
 
-## 14.5. Implementación del método `onSubmit`.
+## 16.5. Implementación del método `onSubmit`.
 
 Una vez que el campo ha sido validado y el botón `Guardar` se ha habilitado es el momento de obtener la información desde el controlador y procesar la información del formulario para su posterior guardado en base de datos. 
 
@@ -1843,7 +3238,7 @@ En el código anterior se puede observar cómo se puede acceder a los valores de
 
 Para ello, será necesario configurar el formulario de nuestra plant en la etiqueta del formulario el siguiente evento
 
-## 14.6. Carga de datos en un formulario reactivo.
+## 16.6. Carga de datos en un formulario reactivo.
 
 En ocasiones es necesario realizar la precarga de los datos de un formulario, por ejemplo, cuando se está editando una de las tareas. En el momento que el usuario acceda al formulario es necesario que este se encuentre relleno con los datos de la tarea que desea editar. 
 
@@ -1855,81 +3250,412 @@ Para inicializar un formulario es necesario que nuestro controlador implemente l
 ```ts
   ngOnInit(): void {
     //1. Obtención del identificador pasado por parámetro
-    this.route.paramMap.subscribe((params)=>{
-      let id = params.get("id");
-      if(id){
-        // 2. Comprobar que el parámetro :id sea diferente de null o undefined
-        try{
-          // 3. Convertimos el id a entero
-          let idNumber = Number.parseInt(id);
+    this.route.paramMap.subscribe((params) => {
+      const id = params.get('id');
+      if (id) {
+        // 2. Obtener la tarea del servicio a partir del id
+        const task = this.taskService.getTaskById(id);
 
-          //4. LLamamos al método getById del servicio para obtener la tarea con el id indicado
-          let task = this.taskService.getById(idNumber);
-
-          //5. Verificamos que la tarea existe
-          if(task){
-
-            //6. Se inicializa el formulario con los datos, usando el método setValue
-            this.taskForm.setValue(
-              {id:task.id.toString(),
-                createdAt:task.createdAt,
-                name:task.name,
-                description:task.description,
-                priority:task.priority,
-                status:task.status,
-                expiresAt:task.expiresAt
-              })
-          }
-        }catch{}
+        // 3. Verificar que la tarea existe y precargar el formulario
+        if (task) {
+          //4. Se precarga el formulario con los datos de la tarea usando patchValue
+          this.taskForm.patchValue({
+            title: task.title,
+            description: task.description,
+            priority: task.priority,
+            status: task.status,
+            expirationDate: task.expirationDate
+          });
+        }
       }
-    })
+    });
   }
 ```
-En el código anterior se ha mostrado como inicializar un formulario. Fíjate cómo al método `setValue` se le está pasándo como parámetro un objeto cuyas claves corresponde al identificado de los campos del formulario definido y como valor la información de la tarea recuperada.
+
+> [!WARNING]
+> Usa siempre `patchValue()` para precargar datos en un formulario reactivo, **nunca `setValue()`**. La diferencia es importante:
+> - `setValue()` exige que el objeto tenga **exactamente** los mismos campos que el `FormGroup`. Si falta cualquier campo lanza un error en tiempo de ejecución.
+> - `patchValue()` acepta objetos **parciales**: solo actualiza los campos que recibe e ignora el resto.
+>
+> En la edición de tareas es especialmente relevante porque normalmente no se editan todos los campos a la vez (por ejemplo, el `id` no es editable).
+
+En el código anterior se ha mostrado cómo precargar un formulario con los datos de una tarea existente. Los campos del objeto pasado a `patchValue()` deben coincidir con las claves del `FormGroup` y con los nombres de la interfaz `Task`.
 
 
-## RETO: Creación y edición de tareas
+---
 
-El objetivo de este reto es implementar toda la lógica necesaria para poder crear y editar tareas usando formularios reactivos. Para ello, trabajaremos sobre el componente `TaskFormComponent`.
+## RETO 16.1: Creación y edición de tareas
 
-A continuación se establecen los requisitos que debes cumplir para realizar el RETO:
+**Dificultad:** Alta
 
-1. Lo primero que deberás hacer es implementar un formulario HTML usando Bootstrap que nos permita añadir la información de una nueva tarea o editar una tarea existente. Este formulario deberá tener el siguiente aspecto:
-![new-task-form](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/new-task-form.png)
+### Objetivo
+Implementar el formulario reactivo del componente `TaskFormComponent` para crear nuevas tareas y editar las existentes, con validaciones estándar y personalizadas.
 
-2. Implementa toda la lógica necesaria en el componente para convertir el formulario HTML en un formulario reactivo. 
+### Conocimientos previos necesarios
+- Formularios reactivos con `FormGroup` y `FormControl` (sección 16.1 y 16.2)
+- Validaciones estándar con `Validators` (sección 16.2)
+- Validaciones personalizadas (sección 16.3)
+- Precarga de datos con `patchValue()` (sección 16.6)
+- Rutas con parámetros y `ActivatedRoute` (sección 12.2)
 
-3. Añade las siguientes validaciones predeterminadas:
+### Pasos sugeridos
+1. Maqueta el formulario HTML con Bootstrap para los campos: título, descripción, prioridad, estado y fecha de expiración. El formulario debe tener el siguiente aspecto:
+   ![new-task-form](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/new-task-form.png)
+2. Convierte el formulario HTML en un formulario reactivo creando un `FormGroup` en el controlador con los `FormControl` correspondientes.
+3. Añade las siguientes validaciones estándar:
+   - `title`: requerido, máximo 50 caracteres.
+   - `description`: requerido, máximo 250 caracteres.
+   - `priority`, `status`, `expirationDate`: requeridos.
+4. Añade las siguientes validaciones personalizadas:
+   - `priority`: debe ser un valor válido (`'low'`, `'medium'`, `'high'`).
+   - `status`: debe ser un valor válido (`'pending'`, `'in-progress'`, `'completed'`).
+   - `expirationDate`: debe ser una fecha posterior a hoy.
+5. Muestra los errores de validación en la plantilla debajo de cada campo usando `@if` y las propiedades `touched` e `invalid` del control.
+6. En `ngOnSubmit()`: si el formulario es válido y no se recibe `id` por parámetro, crea una nueva tarea y redirige a `/tasks`. Si se recibe `id`, actualiza la tarea existente y redirige a `/tasks`.
+7. En `ngOnInit()`, si se recibe un `id` por parámetro de ruta, busca la tarea en el servicio y precarga el formulario con `patchValue()`.
 
-- Title: requerido y su longitud no puede ser superior a 50 caracteres.
-- Descripcion: requerido y su longitud no puede ser superior a 250 caracteres.
-- Prioridad: requerido.
-- Estado: requerido.
-- Fecha de expiración: requerido.
+### Resultado esperado
+El formulario permite crear nuevas tareas y editar las existentes. Los errores de validación se muestran en tiempo real. Tras guardar, la aplicación redirige automáticamente al listado de tareas.
 
+### Ampliación (opcional)
+Deshabilita el botón "Guardar" con `[disabled]="taskForm.invalid"` mientras el formulario tenga errores, para evitar envíos inválidos.
 
-4. Implementa y configurale al formulario las siguietnes validaciones personalizadas:
+# 17. Firebase
 
-- Prioridad: debe ser un valor válido para que cumpla con la definición del tipo `TaskPriority`.
-- Status: debe ser un valor válido para que cumpla con la definición del tipo `TaskStatus`.
-- Fecha de expiración. Debe ser una fecha mayor a la actual.
+> [!NOTE]
+> **Prerequisitos:** Para esta sección necesitas una cuenta de Google. Antes de continuar, crea un proyecto en [Firebase Console](https://console.firebase.google.com), activa **Realtime Database** y **Authentication** (con el proveedor Email/Contraseña).
 
-5. Realiza las modificaciones oportunas en la plantilla del componente para que se muestre visualmente si los campos que el usuario ha rellenados han sido validados correctamente o continenen algún error. Muestra también los errores específicos de cada campo.
+> [!IMPORTANT]
+> **Sobre RxJS y Observables:** A partir de esta sección el código usa `Observable` y operadores de RxJS (`pipe`, `switchMap`, `from`, `map`, `take`…). RxJS es la librería de programación reactiva sobre la que se apoya Angular para gestionar flujos de datos asíncronos.
+>
+> Para seguir el curso solo necesitas entender lo básico:
+> - Un **`Observable`** es similar a una `Promise`, pero puede emitir múltiples valores a lo largo del tiempo (por ejemplo, el estado del usuario autenticado cada vez que cambia).
+> - Los **operadores** (`pipe`, `switchMap`, `map`…) transforman o combinan esos valores, de forma parecida a los métodos de array (`map`, `filter`…).
+> - En esta sección usarás `toSignal()` (Sección 17.4) para convertir Observables en Signals y poder trabajar con ellos en plantillas de forma familiar.
+>
+> No es necesario dominar RxJS en profundidad para completar este curso. Los fragmentos de código están comentados para que puedas seguir el patrón sin necesidad de conocer todos los detalles.
 
-7. Una vez realizada la validación del formulario, implementa la lógica necesaria para guardar una nueva tarea en el array de tareas. Una vez almacenada correctamente la nueva tarea será necesario realizar una redirección al listado de tareas.
+## 17.1 Integración de Firebase en un Proyecto Angular
+> [!TIP]
+> Sigue la integración paso a paso con este vídeo tutorial:
+> [Ver vídeo: Integración de Firebase en Angular](https://www.youtube.com/watch?v=Ujfzdws-d_8)
 
-8. Implementa toda la lógica necesaria para editar una tarea existente. Para ello, primeramente deberás realizar la precarga de los valores en el formulario y posteriormente realizar el guardado de los cambios que el usuario haya realizado. Una vez realizada la modificación de la tarea, será necesario realizar una redirección al listado de tareas.
+---
 
-# 16. Firebase
+## RETO 17.1: Integración de Firebase en Planify
 
-## 16.1 Integración de Firebase en un Proyecto Angular
-![Integración de Firebase en un Proyecto Angular](https://www.youtube.com/watch?v=Ujfzdws-d_8)
+**Dificultad:** Media
 
-## RETO: Integración de Firebase.
+### Objetivo
+Integrar Firebase en el proyecto Planify para poder usar Realtime Database y Authentication en los próximos retos.
 
-Realiza la integración de Google Firebase en tu proyecto Angular siguiendo las indicaciones del vídeo anterior.
+### Conocimientos previos necesarios
+- Concepto de backend como servicio (BaaS)
+- Configuración de `app.config.ts` en Angular (sección 2–3)
 
-## 16.2. Uso de Firebase Realtime Database
+### Pasos sugeridos
+1. Accede a [Firebase Console](https://console.firebase.google.com) y crea un nuevo proyecto (puedes desactivar Google Analytics).
+2. En el proyecto, activa **Realtime Database** (modo de prueba) y **Authentication** (proveedor Email/Contraseña).
+3. En la configuración del proyecto, registra una app web (`</>`) y copia el objeto `firebaseConfig`.
+4. En tu proyecto Angular, instala las dependencias necesarias:
+
+```bash
+npm install firebase @angular/fire --legacy-peer-deps
+```
+
+> [!WARNING]
+> En Angular 19 es necesario añadir `--legacy-peer-deps` para resolver el conflicto de versiones entre `@angular/fire` y `@angular/core`. Sin este flag el comando fallará con un error de dependencias.
+
+5. En `app.config.ts`, configura `provideFirebaseApp`, `provideDatabase` y `provideAuth` con los valores de tu `firebaseConfig`.
+6. Verifica la integración: abre la consola del navegador y comprueba que no hay errores al arrancar la app con `ng serve`.
+
+### Resultado esperado
+La aplicación arranca sin errores. En Firebase Console, el proyecto aparece con Realtime Database y Authentication activos.
+
+### Ampliación (opcional)
+Explora la consola de Firebase y añade manualmente un objeto de prueba en Realtime Database. Verifícalo desde la consola del navegador usando `listVal`.
+
+## 17.1.1. Configuración de los archivos de entorno
+
+Es una mala práctica escribir las credenciales de Firebase directamente en `app.config.ts`, ya que ese archivo se sube al repositorio y expone las claves. La solución es usar **archivos de entorno**, que permiten tener una configuración diferente para desarrollo y producción.
+
+### Crear los archivos de entorno
+
+Crea la carpeta `src/environments/` y los dos archivos siguientes:
+
+**`src/environments/environment.ts`** (desarrollo):
+```ts
+export const environment = {
+  production: false,
+  firebaseConfig: {
+    apiKey: 'TU_API_KEY',
+    authDomain: 'TU_PROYECTO.firebaseapp.com',
+    databaseURL: 'https://TU_PROYECTO-default-rtdb.europe-west1.firebasedatabase.app',
+    projectId: 'TU_PROYECTO',
+    storageBucket: 'TU_PROYECTO.appspot.com',
+    messagingSenderId: 'TU_MESSAGING_SENDER_ID',
+    appId: 'TU_APP_ID'
+  }
+};
+```
+
+**`src/environments/environment.prod.ts`** (producción):
+```ts
+export const environment = {
+  production: true,
+  firebaseConfig: {
+    // mismos valores u otros específicos de producción
+  }
+};
+```
+
+### Usar el entorno en `app.config.ts`
+
+```ts
+import { environment } from '../environments/environment';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
+    provideDatabase(() => getDatabase()),
+    provideAuth(() => getAuth())
+  ]
+};
+```
+
+> [!TIP]
+> Añade `src/environments/environment.ts` a tu `.gitignore` si el proyecto es público para proteger tus credenciales. Puedes crear un `environment.example.ts` con valores vacíos como referencia para otros desarrolladores.
+
+## 17.1.2. Servicio de autenticación (AuthService)
+
+Para centralizar todas las operaciones de Firebase Authentication es una buena práctica crear un servicio dedicado `AuthService`. Genera el servicio con:
+
+```bash
+ng generate service services/auth
+```
+
+El servicio encapsula los métodos de Firebase que necesita Planify:
+
+```ts
+// auth.service.ts
+import { Injectable, inject } from '@angular/core';
+import {
+  Auth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  authState,
+  User
+} from '@angular/fire/auth';
+import { Observable } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+
+  private auth = inject(Auth);
+
+  // Registro de un nuevo usuario con email y contraseña
+  register(email: string, password: string): Promise<any> {
+    return createUserWithEmailAndPassword(this.auth, email, password);
+  }
+
+  // Inicio de sesión
+  login(email: string, password: string): Promise<any> {
+    return signInWithEmailAndPassword(this.auth, email, password);
+  }
+
+  // Cierre de sesión
+  logout(): Promise<void> {
+    return signOut(this.auth);
+  }
+
+  // Observable que emite el usuario autenticado (o null) reactivamente
+  getUserAuthenticated(): Observable<User | null> {
+    return authState(this.auth);
+  }
+
+  // Usuario actualmente autenticado de forma síncrona
+  getCurrentUser(): User | null {
+    return this.auth.currentUser;
+  }
+}
+```
+
+### Cómo usar AuthService desde los componentes
+
+**Componente Login:**
+
+```ts
+// login.component.ts
+export class LoginComponent {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  errorMessage = '';
+
+  async onLogin(email: string, password: string) {
+    try {
+      await this.authService.login(email, password);
+      this.router.navigate(['/tasks']);
+    } catch (error: any) {
+      this.errorMessage = 'Credenciales incorrectas. Inténtalo de nuevo.';
+    }
+  }
+}
+```
+
+**Componente Signin (registro):**
+
+```ts
+// signin.component.ts
+export class SigninComponent {
+  private authService = inject(AuthService);
+  private personService = inject(PersonService);
+  private router = inject(Router);
+
+  async onSubmit(formData: any) {
+    try {
+      // 1. Crear usuario en Firebase Authentication
+      const credential = await this.authService.register(formData.email, formData.password);
+
+      // 2. Guardar datos adicionales en Realtime Database
+      const person: Person = {
+        username: formData.username,
+        firstname: formData.firstname,
+        lastname: formData.lastname,
+        email: formData.email,
+        role: 'USER'
+      };
+      await this.personService.savePerson(credential.user.uid, person);
+
+      this.router.navigate(['/tasks']);
+    } catch (error: any) {
+      console.error('Error en el registro:', error.message);
+    }
+  }
+}
+```
+
+**Botón de logout en Navbar:**
+
+```ts
+// navbar.component.ts
+logout(): void {
+  this.authService.logout().then(() => {
+    this.router.navigate(['/home']);
+  });
+}
+```
+
+> [!NOTE]
+> Los métodos `login()`, `register()` y `logout()` devuelven `Promise`. Usa `async/await` con `try/catch` para capturar los errores de Firebase. El objeto de error incluye un `error.code` (p. ej. `'auth/email-already-in-use'`, `'auth/wrong-password'`) que puedes usar para mostrar mensajes específicos al usuario.
+
+> [!WARNING]
+> **No confundas `getCurrentUser()` con `getUserAuthenticated()`**. `getCurrentUser()` es síncrono y puede devolver `null` si Firebase todavía no ha terminado de inicializar la sesión al recargar la página. `getUserAuthenticated()` devuelve un `Observable` que espera a que Firebase resuelva el estado de autenticación antes de emitir. Úsalo siempre en guards y servicios reactivos.
+
+## 17.1.3. Servicio de usuarios (PersonService)
+
+Firebase Authentication solo almacena el email y la contraseña. Para guardar información adicional del usuario (nombre, apellidos, rol, etc.) necesitamos un servicio `PersonService` que lea y escriba en Realtime Database bajo el nodo `/users/{uid}`.
+
+Genera el servicio con:
+
+```bash
+ng generate service services/person
+```
+
+```ts
+// person.service.ts
+import { Injectable, inject } from '@angular/core';
+import { Database, ref, set, get } from '@angular/fire/database';
+import { Observable, from, of, switchMap } from 'rxjs';
+import { User } from '@angular/fire/auth';
+import { Person } from '../models/person';
+import { AuthService } from './auth.service';
+
+@Injectable({ providedIn: 'root' })
+export class PersonService {
+
+  private db = inject(Database);
+  private authService = inject(AuthService);
+
+  // Guarda los datos del usuario en /users/{uid}
+  // Se excluye el campo uid para no duplicarlo como valor en Firebase
+  savePerson(uid: string, person: Person): Promise<void> {
+    const personRef = ref(this.db, `/users/${uid}`);
+    const { uid: _, ...dataToSave } = person;
+    return set(personRef, dataToSave);
+  }
+
+  // Obtiene los datos de un usuario a partir de su uid
+  async getPersonById(uid: string): Promise<Person | null> {
+    const personRef = ref(this.db, `/users/${uid}`);
+    const snapshot = await get(personRef);
+    if (snapshot.exists()) {
+      return { uid, ...snapshot.val() } as Person;
+    }
+    return null;
+  }
+
+  // Devuelve un Observable<Person|null> con los datos del usuario autenticado.
+  // Combina Firebase Auth con los datos adicionales almacenados en Realtime Database.
+  getPersonAuth(): Observable<Person | null> {
+    return this.authService.getUserAuthenticated().pipe(
+      switchMap((user: User | null) => {
+        if (user && user.uid) {
+          return from(this.getPersonById(user.uid));
+        }
+        return of(null);
+      })
+    );
+  }
+}
+```
+
+### Modelo de datos: interfaz `Person`
+
+Antes de implementar el servicio es necesario definir la interfaz `Person` en `src/app/models/person.ts`. Esta interfaz representa los datos del usuario que se almacenan en Firebase Realtime Database, complementando la información básica que guarda Firebase Authentication.
+
+```ts
+// src/app/models/person.ts
+export type UserRole = 'ADMIN' | 'USER';
+
+export interface Person {
+  uid?: string;
+  username: string;
+  firstname: string;
+  lastname: string;
+  email: string;
+  role: UserRole;
+}
+```
+
+> [!NOTE]
+> El campo `uid` es opcional (`?`) porque cuando se crea el objeto `Person` para guardarlo en Firebase no se incluye el `uid` como valor — este ya actúa como clave del nodo en la base de datos.
+
+### Estructura de datos en Firebase
+
+Al registrarse un usuario, la información queda guardada con esta estructura:
+
+```
+/users
+  /{uid_de_firebase}
+    username: "jdoe"
+    firstname: "John"
+    lastname: "Doe"
+    email: "john@example.com"
+    role: "USER"
+    /tasks
+      /{task_id}
+        title: "Mi tarea"
+        description: "..."
+        priority: "medium"
+        status: "pending"
+        expirationDate: "2026-05-01"
+```
+
+> [!IMPORTANT]
+> El `uid` de Firebase Authentication y el nodo raíz de la base de datos del usuario comparten la misma clave. Esto permite que, con las reglas de seguridad correctas en Firebase Console, cada usuario solo pueda leer y escribir en su propio nodo `/users/{uid}`.
+
+## 17.2. Uso de Firebase Realtime Database
 
 Para poder hacer uso de Realtime Database en nuestro proyecto Angular, lo primero que debemos hacer es inyectar el servicio `Database` en nuestro servicio.
 
@@ -1943,7 +3669,10 @@ Para poder hacer uso de Realtime Database en nuestro proyecto Angular, lo primer
 
 A continuación se muestran los diferentes métodos necesarios para poder realizar un CRUD de nuestros objetos Task en Planify. Los métodos que se os presenta a continuación son métodos genéricos, es decir, se está utilizando un objeto genérico para explicar su funcionalidad. Este objeto genérico en nuestro proyecto Planify representaría al objeto ``Task``.
 
-### 16.2.1. Obtener todos los objetos de un nodo.
+### 17.2.1. Obtener todos los objetos de un nodo.
+
+> [!IMPORTANT]
+> El campo `{ keyField: 'id' }` es esencial para que Firebase inyecte automáticamente la clave del nodo dentro del objeto devuelto. Sin él, el campo `id` de tus tareas quedaría vacío y no podrías editar ni borrar elementos correctamente.
 
 Para poder obtener todos los objetos almacenados en un nodo usaremos el método `listVal`. Como podrás observar, en el fragmento de código que se muestra a continuación, el identificador de cada uno de los nodos hijos `keyField` se le está estableciendo como valor al campo `id` de nuestro objeto ``Task``.
 
@@ -1956,7 +3685,7 @@ Para poder obtener todos los objetos almacenados en un nodo usaremos el método 
     return listVal(objectRef,{keyField:'id'}) as Observable<Object[]>
   }
 ```
-### 16.2.2. Obtener un objeto a partir de su id.
+### 17.2.2. Obtener un objeto a partir de su id.
 
 En el siguiente fragmento de código se os ejemplifica cómo obtener un objeto de un nodo. Como podéis observar, lo primero que se realiza es la construcción de la referencia que deseamos obtener de la base de datos, para lo cual, usaremos el identificador de dicho objeto. Una vez construida la referencia, accederemos al objeto usando el método ``get``, el cual devuelve una ``Promise`` de `DataSnapshot`.
 
@@ -1979,7 +3708,7 @@ Para simplificar el uso de este método nuestros componentes, se ha implementado
   }
 ```
 
-### 16.2.3. Crear un nuevo objeto.
+### 17.2.3. Crear un nuevo objeto.
 Par poder insertar un nuevo objeto de la base de datos usaremos el método ``push``. Este método insertará la información de nuestro objeto en un nuevo nodo hijo al que se le establecerá un identificador aleatorio. Como se puede observar en el fragmento de código siguiente, se está guardando toda la información del objeto excepto el ``id`` para evitar la redundancia de información.
 
 ```ts
@@ -1996,7 +3725,15 @@ Par poder insertar un nuevo objeto de la base de datos usaremos el método ``pus
   }
 ```
 
-### 16.2.4. Actualizar un objeto.
+> [!WARNING]
+> **`push()` devuelve `ThenableReference`, no una `Promise` estándar.** En TypeScript esto provoca un error de compilación si el método está tipado como `Promise<void>`, ya que `ThenableReference` no implementa el método `.finally()`.
+>
+> **Solución**: encadena `.then(() => {})` para convertirlo en una `Promise` real:
+> ```ts
+> return push(objectRef, dataToSave).then(() => {});
+> ```
+
+### 17.2.4. Actualizar un objeto.
 
 A diferencia del método ``push``, el método ``update`` actualiza la información de un objeto ya existente. Es por ello, por lo que para construir la referencia de dicho objeto es necesario su identificado. 
 
@@ -2014,7 +3751,7 @@ A diferencia del método ``push``, el método ``update`` actualiza la informaci�
 
 ```
 
-### 16.2.4. Borrar un objeto.
+### 17.2.5. Borrar un objeto.
 
 Para borrar un objeto de un nodo, es tan sencillo como construir la referencia de dicho objeto y pasárselo como parámetro al método ``remove``.
 
@@ -2026,18 +3763,305 @@ Para borrar un objeto de un nodo, es tan sencillo como construir la referencia d
   }
 ```
 
-## RETO: Implementación de un CRUD de tareas usando Firebase Realtime Database.
+## 17.3. Estado de carga (Loading).
 
-El objetivo de este reto es realizar las modificaciones tanto en el servicio de ``TaskService`` como en los componentes ``TaskForm``, ``TaskResume`` y ``TaskList`` para implementar el CRUD de las Tareas de nuestra aplicación Planify usando la base de datos de Firebase.
+Cuando la aplicación espera datos de Firebase, conviene mostrar un indicador visual para que el usuario sepa que algo está cargando. El patrón más sencillo en Angular es usar un Signal booleano `loading` en el servicio.
 
-## RETO: 
-El objetivo de este reto es realizar las siguientes modificaciones en nuestro proyecto Planify para que cuando un usuario se autentique en nuestra aplicación se almacene en la base de datos la información personal de dicho usuario y además, se le permita el listado, creación, edición y borrado de sus tareas. Para ello, tomaremos como referencia el siguiente diagrama de clase:
+```ts
+// task.service.ts
+@Injectable({ providedIn: 'root' })
+export class TaskService {
+  private _loading = signal(false);
+  loading = this._loading.asReadonly();
 
+  getTasks(): Observable<Task[]> {
+    this._loading.set(true);
+    const tasksRef = ref(this.db, `/users/${this.getUserAuth()?.uid}/tasks`);
+    return listVal<Task>(tasksRef, { keyField: 'id' }).pipe(
+      tap(() => this._loading.set(false))
+    );
+  }
+}
+```
+
+En la plantilla del componente que consume las tareas:
+
+```html
+<!-- tasklist.component.html -->
+@if (taskService.loading()) {
+  <div class="d-flex justify-content-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+} @else {
+  <!-- tabla de tareas -->
+}
+```
+
+> [!TIP]
+> El operador `tap()` de RxJS ejecuta una función como efecto secundario sin modificar el Observable. Es el lugar correcto para desactivar el loading cuando llegan los primeros datos.
+
+> [!NOTE]
+> Con el pipe `async` en la plantilla, también puedes combinar el estado de carga con `@if (tareas$ | async; as tareas)` usando la variable local `tareas`. Mientras el Observable no haya emitido, `tareas` será `null` y puedes mostrar el spinner.
+
+## 17.4. Integración de Signals con Observables de Firebase: `toSignal()`
+
+En las secciones anteriores has aprendido Signals (sección 13) y Firebase (sección 16). Al integrarlos surge un problema: Firebase devuelve **Observables** (`listVal()` retorna `Observable<Task[]>`), pero toda la arquitectura reactiva de Planify —filtros, estadísticas, computed— está construida sobre **Signals**.
+
+### El problema
+
+Si el `TaskService` tiene un computed signal que depende del array de tareas:
+
+```ts
+filteredTasks = computed(() => this.tasks().filter(...));
+```
+
+...necesita que `tasks` sea un Signal, no un Observable.
+
+### La solución: `toSignal()`
+
+Angular proporciona la función `toSignal()` en `@angular/core/rxjs-interop` que convierte cualquier Observable en un Signal, manteniendo la reactividad:
+
+```ts
+import { toSignal } from '@angular/core/rxjs-interop';
+import { listVal, ref } from '@angular/fire/database';
+import { authState } from '@angular/fire/auth';
+import { switchMap, tap } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class TaskService {
+  private db = inject(Database);
+  private auth = inject(Auth);
+  private _loading = signal(true);
+  loading = this._loading.asReadonly();
+
+  // 1. Construimos el Observable reactivo al usuario autenticado
+  private tasks$ = authState(this.auth).pipe(
+    tap(() => this._loading.set(true)),
+    switchMap((user) => {
+      if (user) {
+        const tasksRef = ref(this.db, `/users/${user.uid}/tasks`);
+        return listVal<Task>(tasksRef, { keyField: 'id' }).pipe(
+          tap(() => this._loading.set(false))
+        );
+      }
+      this._loading.set(false);
+      return of([]);
+    })
+  );
+
+  // 2. Convertimos el Observable a Signal con toSignal()
+  //    initialValue evita que sea undefined antes del primer emit
+  tasks = toSignal(this.tasks$, { initialValue: [] as Task[] });
+
+  // 3. Los computed siguen funcionando igual
+  totalTasks = computed(() => this.tasks().length);
+  filteredTasks = computed(() => { /* filtro y ordenación */ });
+}
+```
+
+### Ventajas de `toSignal()` frente a suscripción manual
+
+| | `toSignal()` | Suscripción manual |
+|---|---|---|
+| Desuscripción automática | ✅ Al destruirse el contexto | ❌ Hay que hacerlo en `ngOnDestroy` |
+| Compatible con `computed()` | ✅ Directamente | ✅ Si se guarda en un signal |
+| Código necesario | Mínimo | Más verboso |
+| Reactividad a cambios de auth | ✅ Con `switchMap` | ✅ Con `switchMap` |
+
+> [!NOTE]
+> `toSignal()` solo puede llamarse dentro de un **contexto de inyección** (constructor, `inject()`, o `ngOnInit`). No puede usarse dentro de métodos ordinarios.
+
+## 17.5. Limpiar suscripciones con `takeUntilDestroyed()`.
+
+Cuando no puedes usar `toSignal()` —por ejemplo, cuando necesitas suscribirte a un Observable en un método y reaccionar con lógica compleja— debes asegurarte de **cancelar la suscripción** al destruir el componente para evitar fugas de memoria.
+
+El patrón clásico usa `ngOnDestroy`:
+
+```ts
+// Patrón clásico — verbose
+private sub = new Subscription();
+
+ngOnInit() {
+  this.sub = this.taskService.tasks$.subscribe(tasks => { ... });
+}
+
+ngOnDestroy() {
+  this.sub.unsubscribe();
+}
+```
+
+Angular 16+ ofrece `takeUntilDestroyed()` de `@angular/core/rxjs-interop`, que cancela automáticamente la suscripción cuando el componente se destruye:
+
+```ts
+import { Component, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TaskService } from '../services/task.service';
+
+@Component({ ... })
+export class TaskListComponent implements OnInit {
+  private taskService = inject(TaskService);
+
+  // DestroyRef se resuelve automáticamente dentro del constructor
+  private destroyRef = inject(DestroyRef);
+
+  ngOnInit() {
+    this.taskService.tasks$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(tasks => {
+        console.log('Tareas actualizadas:', tasks);
+      });
+  }
+}
+```
+
+> [!TIP]
+> En la mayoría de los casos con Firebase y Signals, `toSignal()` es suficiente y más simple. Usa `takeUntilDestroyed()` cuando necesites suscribirte a un Observable para ejecutar lógica adicional (efectos secundarios, llamadas encadenadas) que no encajen bien con `toSignal()`.
+
+---
+
+## RETO 17.2: CRUD de tareas con Firebase Realtime Database
+
+**Dificultad:** Alta
+
+### Objetivo
+Reemplazar el array local de tareas por operaciones reales contra Firebase Realtime Database, de modo que las tareas persistan entre sesiones y se actualicen en tiempo real.
+
+### Conocimientos previos necesarios
+- Firebase Realtime Database: métodos CRUD (sección 17.2)
+- Estado de carga con Signals (sección 17.3)
+- Integración `toSignal()` (sección 17.4)
+- `AuthService` y `PersonService` (secciones 16.1.2–16.1.3)
+
+### Pasos sugeridos
+
+**1. Actualizar `TaskService` para usar Firebase**
+
+Genera el servicio si no existe:
+```bash
+ng generate service services/task
+```
+
+Reemplaza el array local de tareas por un Observable de Firebase convertido a Signal con `toSignal()`. El Observable debe ser reactivo al usuario autenticado usando `authState` + `switchMap`, de modo que al hacer login/logout las tareas se actualicen automáticamente:
+
+```ts
+// task.service.ts (estructura clave)
+private tasks$ = authState(this.auth).pipe(
+  tap(() => this._loading.set(true)),
+  switchMap((user: User | null) => {
+    if (user) {
+      const tasksRef = ref(this.db, `/users/${user.uid}/tasks`);
+      return listVal<Task>(tasksRef, { keyField: 'id' }).pipe(
+        tap(() => this._loading.set(false))
+      );
+    }
+    this._loading.set(false);
+    return of([]);
+  })
+);
+
+tasks = toSignal(this.tasks$, { initialValue: [] as Task[] });
+```
+
+Implementa los métodos CRUD operando sobre el nodo `/users/{uid}/tasks`:
+
+```ts
+addTask(task: Omit<Task, 'id'>): Promise<any> {
+  const user = this.auth.currentUser;
+  if (!user) return Promise.reject(new Error('Usuario no autenticado'));
+  const tasksRef = ref(this.db, `/users/${user.uid}/tasks`);
+  return push(tasksRef, task).then(() => {});
+}
+
+updateTask(id: string, updated: Partial<Task>): Promise<void> {
+  const user = this.auth.currentUser;
+  if (!user) return Promise.reject(new Error('Usuario no autenticado'));
+  const taskRef = ref(this.db, `/users/${user.uid}/tasks/${id}`);
+  const { id: _, ...dataToSave } = updated as Task;
+  return update(taskRef, dataToSave);
+}
+
+deleteTask(id: string): Promise<void> {
+  const user = this.auth.currentUser;
+  if (!user) return Promise.reject(new Error('Usuario no autenticado'));
+  const taskRef = ref(this.db, `/users/${user.uid}/tasks/${id}`);
+  return remove(taskRef);
+}
+```
+
+**2. Actualizar `TaskListComponent`**
+
+- Inyecta `TaskService` y reemplaza cualquier array local por `taskService.tasks()` en el `@for` de la plantilla.
+- Añade el spinner de carga usando `taskService.loading()` (ver sección 17.3).
+- Conecta los botones de borrar, cambiar estado y cambiar prioridad a los métodos del servicio. Usa `.then()` / `.catch()` para mostrar el Toast correspondiente.
+
+**3. Actualizar `TaskResumeComponent`**
+
+- Asegúrate de que las acciones sobre la tarea (borrar, cambiar prioridad, cambiar estado) llaman a los métodos de `TaskService`.
+- Emite los eventos `@Output` necesarios hacia `TaskListComponent` o llama directamente al servicio si ya lo tienes inyectado.
+
+**4. Actualizar `TaskFormComponent`**
+
+- Al guardar una tarea nueva llama a `taskService.addTask(task)`.
+- Al editar, recupera la tarea con `taskService.getTaskById(id)` (busca en el Signal local), rellena el formulario con `patchValue()` y al guardar llama a `taskService.updateTask(id, task)`.
+- Tras la operación exitosa, redirige a `/tasks`.
+
+```ts
+// Ejemplo en taskform.component.ts
+async onSubmit() {
+  if (this.taskForm.valid) {
+    try {
+      if (this.editingId) {
+        await this.taskService.updateTask(this.editingId, this.taskForm.value);
+        this.toastService.show('Tarea actualizada correctamente', 'success');
+      } else {
+        await this.taskService.addTask(this.taskForm.value);
+        this.toastService.show('Tarea creada correctamente', 'success');
+      }
+      this.router.navigate(['/tasks']);
+    } catch (error) {
+      this.toastService.show('Error al guardar la tarea', 'danger');
+    }
+  }
+}
+```
+
+### Resultado esperado
+Las tareas se guardan en Firebase bajo `/users/{uid}/tasks`. Al recargar la página las tareas persisten. Si dos pestañas del navegador están abiertas con la misma cuenta, los cambios en una se reflejan automáticamente en la otra en tiempo real (gracias al Observable de `listVal`).
+
+### Ampliación (opcional)
+Añade un indicador visual en el botón de guardar (spinner) mientras la `Promise` está en curso, deshabilitando el botón para evitar envíos dobles.
+
+---
+
+---
+
+## RETO 17.3: Integración Firebase Authentication + Realtime Database
+
+**Dificultad:** Alta
+
+### Objetivo
+Conectar el sistema de autenticación de Firebase con la base de datos de Planify, de modo que al registrarse un usuario se almacene su información personal y pueda gestionar únicamente sus propias tareas.
+
+### Conocimientos previos necesarios
+- Firebase Authentication y Realtime Database (sección 17.1–17.2)
+- Servicios e inyección de dependencias (sección 12)
+- Formularios reactivos y validaciones (sección 15)
+
+### Diagrama de clases de referencia
 ![uml-task-person](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/uml-task-person.png)
 
-Realiza las modificaciones oportunas en tu proyecto e implementa las clases y relaciones del diagrama anterior. NOTA: se ha decidido establecerle como nombre a la clase ``Person`` para evitar confusiones con las clase ``User`` de Firebase.
+> [!NOTE]
+> Se usa el nombre `Person` para la clase de usuario para evitar conflictos con la clase `User` de Firebase.
 
-Implementa los siguientes requisitos funcionales:
+> [!IMPORTANT]
+> **El formulario de registro (`SigninComponent`) debe actualizarse.** El reto anterior solo pedía `name`, `email` y `password`. Ahora, para almacenar correctamente un objeto `Person` en la base de datos, el formulario necesita capturar todos los campos del modelo: `firstname`, `lastname`, `username`, `email` y `password`.
+> Aprovecha este reto para rehacer el formulario de registro con los campos completos.
+
+### Pasos sugeridos
+
+Implementa las clases y relaciones del diagrama anterior. A continuación, implementa los siguientes requisitos funcionales:
 
 - El sistema debe permitir registrarse a nuevos usuarios así como almacenar su información personal.
 - El sistema debe permitir a un usuario autenticado listar sus tareas.
@@ -2050,12 +4074,9 @@ Implementa los siguientes requisitos no funcionales:
 - Un usuario solo podrá acceder a las tareas que han sido creadas por él.
 - Un usuario no podrá modificar las tareas de otro.
 
-La estructura de la base de datos debe ser la siguiente:
-![database-structure-task](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/database-structure-task.png)
+> [!TIP]
+> Para obtener el usuario autenticado en cualquier método del servicio, implementa un método privado `getUserAuth()` que devuelva `this.auth.currentUser`. Este valor será `null` si no hay ningún usuario autenticado, por lo que deberás comprobarlo antes de operar con sus datos.
 
-
-
-TIP: 
 Para poder obtener el listado de tareas de un usuario concreto, así como crear o modificar alguna tarea de un usuario es aconsejable usar el siguiente método dentro del ``TaskService``:
 
 ```ts
@@ -2065,7 +4086,15 @@ Para poder obtener el listado de tareas de un usuario concreto, así como crear 
 ```
 Este método os permitirá obtener el ``uid`` del usuario autenticado o ``null`` si no hay ningún usuario autenticado en la aplicación.
 
-Otros fragmentos de códigos necesarios:
+### Estructura de la base de datos esperada
+![database-structure-task](https://raw.githubusercontent.com/joseprofeinformatica/angular-tutorial/refs/heads/main/readme-images/database-structure-task.png)
+
+### Resultado esperado
+- Un usuario puede registrarse y su información queda almacenada en Realtime Database bajo `/users/{uid}`.
+- Al autenticarse, el usuario solo ve sus propias tareas en `/users/{uid}/tasks`.
+- No es posible acceder ni modificar las tareas de otro usuario.
+
+### Fragmentos de código de ayuda
 
 ```ts
 
@@ -2078,7 +4107,10 @@ Promise.reject(new Error("Error al modificar la tarea"));
 return of([])
 ```
 
-# 17.Gestión de roles de un usuario
+# 18. Gestión de roles de un usuario
+
+> [!NOTE]
+> Esta sección utiliza operadores de RxJS como `pipe`, `switchMap` y `map`. No es necesario entender todos los detalles de la programación reactiva — concéntrate en el patrón y en cómo se usa el resultado. Los conceptos de RxJS se profundizan en cursos más avanzados.
 
 En este capítulo aprenderemos a implementar los mecanismos necesarios en nuestro proyecto de Planify para poder implementar un sistema de roles. El objetivo principal es permitirle el acceso a unas funcionalidades a aquellos usuarios que tengan ciertos roles, así como mostrarle las opciones del menú que correspondan.
 
@@ -2090,27 +4122,30 @@ Es importante recordar que para la autenticación estamos usando Firebase Autent
 
 Vamos a ponernos manos a la obra:
 
-## 17.1. Modificación de la clase `Person`
+## 18.1. Modificación de la clase `Person`
 
-Para poder adaptar la funcionalidad de nuestra aplicación según los roles de los usuarios autenticados, lo primero que debemos hacer es modificar el objeto `Person` para añadirle una nueva propiedad llamada `role` que almacenará el rol de dicho usuario:
+> [!NOTE]
+> La interfaz `Person` y el tipo `UserRole` ya fueron definidos en la sección 17.1.3 al implementar el `PersonService`. Si aún no lo has hecho, créalos ahora en `src/app/models/person.ts` siguiendo ese apartado antes de continuar.
+
+Para implementar el sistema de roles, la interfaz `Person` debe incluir la propiedad `role` de tipo `UserRole`. El modelo completo es el siguiente:
 
 ```ts
-
+// src/app/models/person.ts
 export type UserRole = 'ADMIN' | 'USER';
 
 export interface Person {
-  uid?:string;
+  uid?: string;
   username: string;
   firstname: string;
-  lastname:string
+  lastname: string;
   email: string;
-  role:UserRole;
+  role: UserRole;
 }
-
 ```
-En este ejemplo en concreto se ha establecido que los usuarios pueden ser administrador (ADMIN) o user (USER).
 
-## 17.2 Obtención del usuario autenticado
+Los usuarios pueden ser administrador (`'ADMIN'`) o usuario estándar (`'USER'`). Este valor se guarda en Firebase Realtime Database al registrarse y se recupera en el guard para controlar el acceso a las rutas.
+
+## 18.2 Obtención del usuario autenticado
 
 Una pregunta que vamos a tener que realizarnos con mucha frecuencia es la siguiente: ¿Quién es la persona que está autenticada en este momento? ¿Qué roles tiene?. Para poder responder a esta pregunta vamos a implementar en el servicio `person.service.ts` el siguiente método:
 
@@ -2142,7 +4177,7 @@ El funcionamiento del método `getPersonAuth` es el siguiente:
 
 En resumen, se está cambiado el flujo del Observable<User|null> a un Observable<Person|null>.
 
-## 17.3 Implementación de un guard personalizado.
+## 18.3 Implementación de un guard personalizado.
 
 Lo siguiente que realizaremos será la implementación de un guard personalizado para poder garantizar que un usuario solo pueda acceder a las rutas permitidas según sus roles. Para ello, lo primero que realizaremos será la creación del guard `ng generate guard guards/role` y seleccionamos el tipo `canActivate`. Una vez generado su contenido debe ser el siguiente:
 
@@ -2186,20 +4221,94 @@ export const roleGuard: CanActivateFn = (route, state) => {
 };
 ```
 
-## 17.4. Uso del guard `roleGuard` en el `app.routes.ts`
+## 18.4. Uso del guard `roleGuard` en el `app.routes.ts`
 
-Para poder garantizar que solo los usuarios con los roles establecidos puedan acceder a una ruta de nuestra aplicación, será necesario hacer uso del guard implementado en el archivo `app.routes.ts` de la siguiente forma:
+Para poder garantizar que solo los usuarios con los roles establecidos puedan acceder a una ruta de nuestra aplicación, será necesario hacer uso del guard implementado en el archivo `app.routes.ts`. Mediante `canActivate: [roleGuard]` se indica que la ruta solo se active si el guard devuelve `true`, y mediante `data: { roles: [...] }` se le pasa el listado de roles que tienen permitido el acceso.
+
+### Doble comportamiento del `roleGuard`
+
+El `roleGuard` actúa como **guardia de autenticación y de autorización** al mismo tiempo:
+
+| Situación | Comportamiento |
+|-----------|----------------|
+| Usuario **no autenticado** | Redirige a `/login` |
+| Usuario autenticado **sin el rol requerido** | Redirige a `/home` |
+| Usuario autenticado **con el rol correcto** | Permite el acceso |
+
+Esto significa que no es necesario crear un guard separado solo para comprobar si el usuario está autenticado — el `roleGuard` ya lo cubre.
+
+### Configuración completa de rutas en Planify
+
+A continuación se muestra el archivo `app.routes.ts` completo de Planify con todas las rutas simples, con parámetros, anidadas y protegidas configuradas:
 
 ```ts
 // app.routes.ts
+import { Routes } from '@angular/router';
+import { HomeComponent } from './components/home/home.component';
+import { TasklistComponent } from './components/task/tasklist/tasklist.component';
+import { TaskformComponent } from './components/task/taskform/taskform.component';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { ProfileComponent } from './components/dashboard/profile/profile.component';
+import { StatsComponent } from './components/dashboard/stats/stats.component';
+import { LoginComponent } from './components/auth/login/login.component';
+import { SigninComponent } from './components/auth/signin/signin.component';
+import { roleGuard } from './guards/role.guard';
+
 export const routes: Routes = [
-    {path:'tasks', component:TaskListComponent,canActivate: [roleGuard],data: { roles: ['USER'] }}
-]
+  // Ruta raíz: redirige a /home
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+
+  // Rutas públicas (sin autenticación)
+  { path: 'home', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'signin', component: SigninComponent },
+
+  // Rutas protegidas: solo usuarios con rol USER o ADMIN
+  {
+    path: 'tasks',
+    component: TasklistComponent,
+    canActivate: [roleGuard],
+    data: { roles: ['USER', 'ADMIN'] }
+  },
+  {
+    path: 'new',
+    component: TaskformComponent,
+    canActivate: [roleGuard],
+    data: { roles: ['USER', 'ADMIN'] }
+  },
+  {
+    path: 'edit/:id',
+    component: TaskformComponent,
+    canActivate: [roleGuard],
+    data: { roles: ['USER', 'ADMIN'] }
+  },
+
+  // Ruta con rutas anidadas: dashboard con sub-rutas profile y stats
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    canActivate: [roleGuard],
+    data: { roles: ['USER', 'ADMIN'] },
+    children: [
+      { path: 'profile', component: ProfileComponent },
+      { path: 'stats', component: StatsComponent },
+      { path: '', redirectTo: 'profile', pathMatch: 'full' }
+    ]
+  },
+
+  // Ruta comodín: cualquier URL no reconocida redirige a /home
+  { path: '**', redirectTo: 'home' }
+];
 ```
-Observa cómo en la sintaxis anterior solo se está permitiendo el acceso a la ruta `/tasks` a aquellos usuarios que tienen el rol ´USER´. Mediante `canActivate: [roleGuard]` se está indicando que la ruta se active si el Guard `roleGuard` devuelve `True` y además se le está pasando como parámetro el rol que debe tener el usuario para poder acceder a dicha ruta `data: { roles: ['USER'] }`
+
+> [!NOTE]
+> Las rutas `/login` y `/signin` son públicas a propósito. Si el usuario ya está autenticado y navega a `/login`, el `roleGuard` de las rutas protegidas no interviene — es responsabilidad del componente `LoginComponent` detectar si ya hay sesión activa y redirigir a `/tasks`.
+
+> [!TIP]
+> Para proteger una ruta solo para administradores (por ejemplo, un panel de gestión de usuarios), basta con cambiar el `data: { roles: ['ADMIN'] }`. El `roleGuard` rechazará automáticamente el acceso a cualquier usuario con rol `USER`.
 
 
-# 17.5. Mostras opciones del menú según el rol del usuario autenticado.
+## 18.5. Mostrar opciones del menú según el rol del usuario autenticado.
 
 Para poder controlar las opciones del componente `Navbar` que se desean mostrar según el rol del usuario autenticado, será necesario llamar al método `getPersonAuth()` en el servicio `person.service.ts` y pasarle a la vista `navbar.component.html` la información de la persona autenticada para poder mostrar unas opciones u otras según los roles de esta:
 
@@ -2207,7 +4316,7 @@ Para poder controlar las opciones del componente `Navbar` que se desean mostrar 
 // navbar.component.ts
 @Component({
   selector: 'app-navbar',
-  imports: [CommonModule,RouterLink],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
 })
@@ -2215,26 +4324,149 @@ export class NavbarComponent implements OnInit {
 
   public authService = inject(AuthService);
   public personService = inject(PersonService);
+  private toastService = inject(ToastService);
   private router = inject(Router);
   personAuth: Person | null = null;
 
   ngOnInit(): void {
-    this.personService.getPersonAuth().subscribe((person:Person|null)=>{this.personAuth=person})
+    this.personService.getPersonAuth().subscribe((person: Person | null) => {
+      this.personAuth = person;
+    });
   }
 
-  logout(){
-    this.authService.logout();
-    this.router.navigate(["/home"])
+  logout(): void {
+    this.authService.logout().then(() => {
+      this.personAuth = null;
+      this.router.navigate(['/home']);
+    });
   }
 }
 ```
 
+> [!WARNING]
+> **`*ngIf` requiere importar `CommonModule`**. A diferencia de la nueva sintaxis `@if` (que no necesita ninguna importación), la directiva `*ngIf` es parte de `CommonModule` y debe incluirse en el array `imports` del componente. Sin esa importación el compilador dará un error. Observa cómo en el ejemplo anterior se incluye `CommonModule` en el decorador `@Component`.
+
+**Opción 1 — Con directiva `*ngIf` (requiere `CommonModule` en `imports`):**
 ```html
 <!--navbar.component.html-->
-        <li *ngIf="personAuth!=null && personAuth.role == 'USER'" class="nav-item">
-          <a class="nav-link" routerLink="/tasks">Tasks</a>
-        </li>
+<li *ngIf="personAuth != null && personAuth.role === 'USER'" class="nav-item">
+  <a class="nav-link" routerLink="/tasks">Tasks</a>
+</li>
 ```
+
+**Opción 2 — Con nueva sintaxis `@if` (recomendada en Angular 17+, no requiere imports adicionales):**
+```html
+<!--navbar.component.html-->
+@if (personAuth != null && personAuth.role === 'USER') {
+  <li class="nav-item">
+    <a class="nav-link" routerLink="/tasks">Tasks</a>
+  </li>
+}
+```
+
+# 19. Depuración y herramientas de desarrollo.
+
+Saber depurar es tan importante como saber escribir código. Esta sección recoge las herramientas y técnicas más útiles para encontrar y corregir errores en una aplicación Angular.
+
+## 19.1. Herramientas del navegador (DevTools).
+
+Todos los navegadores modernos incluyen herramientas de desarrollo accesibles con **F12** o clic derecho → *Inspeccionar*. Las pestañas más útiles para Angular son:
+
+### Consola (`Console`)
+
+Es la herramienta más usada. Permite:
+- Ver mensajes de `console.log()`, advertencias (`console.warn`) y errores (`console.error`).
+- Ejecutar código JavaScript directamente en la página.
+- Ver los errores de Angular con su descripción y código de error (`NG0XXX`).
+
+```ts
+// Estrategia de depuración básica
+ngOnInit() {
+  console.log('Componente iniciado. Tareas:', this.tareas);
+  console.log('Servicio inyectado:', this.taskService);
+}
+```
+
+> [!TIP]
+> Usa `console.table(array)` para visualizar arrays de objetos como una tabla. Es mucho más legible que `console.log` para depurar listas de tareas.
+
+### Inspector de elementos (`Elements`)
+
+Permite ver el HTML generado por Angular en tiempo real. Útil para comprobar:
+- Si las directivas `*ngIf` / `@if` están añadiendo o quitando elementos correctamente.
+- Si los estilos de Bootstrap se están aplicando.
+- El valor actual de los atributos `class`, `disabled`, `src`, etc.
+
+### Red (`Network`)
+
+Muestra todas las peticiones HTTP y a Firebase. Útil para:
+- Comprobar si las llamadas a Firebase Realtime Database se están realizando.
+- Ver el JSON de respuesta de las peticiones.
+- Detectar errores 401 (no autorizado) o 403 (prohibido) de Firebase.
+
+## 19.2. Angular DevTools.
+
+**Angular DevTools** es una extensión oficial de Angular para Chrome y Edge que añade dos funcionalidades clave:
+
+- **Component Tree**: muestra el árbol de componentes de la aplicación, sus propiedades y su estado en tiempo real.
+- **Profiler**: registra los ciclos de detección de cambios para detectar problemas de rendimiento.
+
+> [!NOTE]
+> Instala Angular DevTools desde la Chrome Web Store buscando "Angular DevTools". Una vez instalada, aparece como una nueva pestaña "Angular" en las DevTools del navegador.
+
+Es especialmente útil para:
+- Ver el valor actual de las propiedades de un componente sin añadir `console.log`.
+- Comprobar que `@Input` y `@Output` funcionan correctamente.
+- Verificar que los Signals tienen el valor esperado.
+
+## 19.3. Puntos de interrupción (`Breakpoints`).
+
+Los breakpoints permiten pausar la ejecución del código TypeScript en una línea concreta para inspeccionarlo paso a paso.
+
+**Cómo usarlos:**
+1. Abre DevTools → pestaña **Sources** (Chrome) o **Debugger** (Firefox).
+2. Navega hasta el archivo `.ts` de tu componente (usa `Ctrl+P` para buscarlo).
+3. Haz clic en el número de línea donde quieres pausar.
+4. Recarga la página o realiza la acción que ejecuta ese código.
+
+También puedes añadir la sentencia `debugger` directamente en el código:
+
+```ts
+addTask(task: Task) {
+  debugger; // El navegador pausará aquí automáticamente
+  this.tareas.update(lista => [...lista, task]);
+}
+```
+
+> [!WARNING]
+> Recuerda eliminar los `debugger` del código antes de hacer commit. Dejar un `debugger` en producción pausará el navegador de todos los usuarios que tengan DevTools abierto.
+
+## 19.4. Errores frecuentes en Angular y cómo resolverlos.
+
+Esta tabla recoge los errores más comunes que encontrarás durante el curso:
+
+| Error | Causa más habitual | Solución |
+|-------|--------------------|----------|
+| `NG0302: 'app-xxx' is not a known element` | El componente no está importado | Añade el componente al array `imports` del componente padre |
+| `NG0100: ExpressionChangedAfterItHasBeenCheckedError` | Se modifica un valor después de que Angular lo ha leído | Mueve la modificación a `ngAfterViewInit` o usa `setTimeout` |
+| `NullInjectorError: No provider for XxxService` | El servicio no tiene `providedIn: 'root'` o no está importado | Añade `providedIn: 'root'` al `@Injectable` |
+| `Cannot read properties of null` | Se accede a un objeto antes de que se haya cargado | Usa el operador `?.` (optional chaining): `objeto?.propiedad` |
+| `ERROR FirebaseError: Permission denied` | Las reglas de Realtime Database no permiten el acceso | Revisa las reglas en Firebase Console y asegúrate de estar autenticado |
+| `NG0201: No provider for ActivatedRoute` | Se usa `ActivatedRoute` fuera de un contexto de routing | Asegúrate de que el componente está configurado en `app.routes.ts` |
+| La plantilla HTML no se actualiza | Se modifica el array directamente (`push`, `splice`) en lugar de reasignarlo | Con Signals usa `update()`; sin Signals, reasigna el array: `this.tareas = [...this.tareas, nueva]` |
+
+## 19.5. Estrategia de depuración paso a paso.
+
+Cuando algo no funciona, sigue este proceso antes de pedir ayuda:
+
+1. **Lee el error completo** en la consola. Los errores de Angular incluyen el nombre del componente y la línea exacta.
+2. **Busca el código `NG0XXX`** en la [documentación oficial de errores de Angular](https://angular.dev/errors).
+3. **Añade `console.log`** justo antes del punto donde falla para ver el estado de los datos.
+4. **Verifica los imports** del componente afectado — la mayoría de errores `is not a known element` y `No provider for` se resuelven añadiendo el import correcto.
+5. **Usa Angular DevTools** para inspeccionar el valor de las propiedades del componente en tiempo real.
+6. Si el problema es con Firebase, **revisa la pestaña Network** para ver si la petición se realiza y qué respuesta devuelve.
+
+---
 
 # Bibliografía
 
